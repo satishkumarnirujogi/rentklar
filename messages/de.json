@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "ClearRent"
+  },
+  "header": {
+    "homeAria": "ClearRent Startseite",
+    "languageLabel": "Sprache",
+    "en": "EN",
+    "de": "DE"
+  },
+  "footer": {
+    "privacy": "Datenschutz",
+    "impressum": "Impressum",
+    "terms": "Nutzungsbedingungen",
+    "disclaimer": "Dies sind allgemeine Informationen, keine Rechtsberatung. Bei Streitigkeiten wenden Sie sich bitte an einen Mieterverein."
+  },
+  "home": {
+    "badge": "Phase 0 bereit",
+    "title": "Stimmt Ihre Nebenkostenabrechnung? Finden Sie es in 2 Minuten heraus.",
+    "subtitle": "Kostenlos. Auf Englisch und Deutsch. Ohne Konto.",
+    "statusTitle": "Grundlage eingerichtet",
+    "statusBody": "Next.js App Router, Design-Tokens, EN/DE-Sprachumschaltung und das Supabase-Schema sind bereit für Phase 1.",
+    "ctaLabel": "Abrechnung prüfen (folgt in Phase 1)"
+  }
+}

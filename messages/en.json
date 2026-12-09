@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "ClearRent"
+  },
+  "header": {
+    "homeAria": "ClearRent home",
+    "languageLabel": "Language",
+    "en": "EN",
+    "de": "DE"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "impressum": "Impressum",
+    "terms": "Terms",
+    "disclaimer": "This is general information, not legal advice. For disputes, contact a tenants' association (Mieterverein)."
+  },
+  "home": {
+    "badge": "Phase 0 ready",
+    "title": "Is your Nebenkosten bill correct? Find out in 2 minutes.",
+    "subtitle": "Free. In English. No account needed.",
+    "statusTitle": "Foundation deployed",
+    "statusBody": "Next.js App Router, design tokens, EN/DE localization, and Supabase schema are ready for Phase 1.",
+    "ctaLabel": "Check my bill (coming in Phase 1)"
+  }
+}

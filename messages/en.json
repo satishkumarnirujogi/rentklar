@@ -4,6 +4,7 @@
   },
   "header": {
     "homeAria": "RentKlar home",
+    "myCase": "My case",
     "languageLabel": "Language",
     "en": "EN",
     "de": "DE"
@@ -251,6 +252,10 @@
       "itemsTotal": "item shares and total",
       "balance": "total minus advances and balance",
       "advances": "monthly advances and total advances"
+    },
+    "contractMissing": {
+      "summary": "Not found in your rental contract",
+      "explanation": "This cost category was not explicitly found in the uploaded rental contract. Check whether your contract covers it."
     }
   },
   "result": {
@@ -297,5 +302,94 @@
     "closeModal": "Close",
     "notFound": "We couldn't find this check or its link has expired.",
     "backToUpload": "Start a new check"
+  },
+  "saveModal": {
+    "title": "Save your case & get the letter",
+    "subtitle": "Enter your email to get a one-click login link. No password needed.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "remindersLabel": "Send me deadline reminders before the 12-month window closes",
+    "consentLabel": "I agree that RentKlar stores my case data to manage reminders and letters",
+    "keepDocsLabel": "Keep my uploaded documents (otherwise deleted 30 days after upload)",
+    "submit": "Send me a login link",
+    "sending": "Sending link…",
+    "close": "Cancel",
+    "sentTitle": "Check your inbox",
+    "sentBody": "We sent a login link to {email}. Click it to open your saved case dashboard.",
+    "error": "Couldn't send login link. Please check your email and try again."
+  },
+  "caseDashboard": {
+    "title": "Your saved case",
+    "timelineTitle": "Case progress",
+    "stages": {
+      "checked": "Checked",
+      "letter_sent": "Letter sent",
+      "replied": "Landlord replied",
+      "resolved": "Resolved"
+    },
+    "summaryTitle": "Check summary",
+    "flaggedIssues": "{count, plural, =0 {No issues flagged} one {# item worth a closer look} other {# items worth a closer look}}",
+    "totalLabel": "of {total} € total bill",
+    "viewFullResult": "Open full visual report",
+    "nextStepTitle": "Next step",
+    "nextStepPrepare": "Create your German objection or receipt-request letter with line-by-line English translations.",
+    "nextStepSent": "Letter marked as sent on {date}. We'll check in after 21 days.",
+    "openLettersCta": "Open letters",
+    "addContractCta": "Add rental contract",
+    "viewContractCta": "View contract check",
+    "deadlinesTitle": "Objection deadline",
+    "daysLeft": "{days} days left",
+    "deadlinePassed": "Objection window closed",
+    "deadlineDate": "Deadline: {date}",
+    "documentsTitle": "Documents & data retention",
+    "docsSummary": "Bill uploaded · {letters, plural, =0 {0 letters} one {1 letter} other {# letters}} created",
+    "docsDeleteDate": "Uploaded files auto-delete on {date}",
+    "docsKeptWithCase": "Documents kept until this case is deleted",
+    "keepDocsToggle": "Keep my documents (disable 30-day file auto-deletion)",
+    "caseDeleteDate": "Inactive case data auto-deletes on {date} (with 14 days notice).",
+    "deleteEverything": "Delete everything",
+    "deleteConfirmText": "Permanently delete this case and all files?",
+    "cancel": "Cancel",
+    "confirmDelete": "Yes, delete everything"
+  },
+  "letters": {
+    "title": "Your letters",
+    "backToCase": "Back to case dashboard",
+    "objectionTitle": "Objection letter (Widerspruch)",
+    "objectionSubtitle": "Formal objection for late bills, math errors, non-chargeable costs, or heating issues.",
+    "receiptsTitle": "Request to see receipts (Belegeinsicht)",
+    "receiptsSubtitle": "Ask to inspect underlying invoices, especially for unusually high costs.",
+    "detailsTitle": "Letter details",
+    "tenantName": "Your full name",
+    "tenantAddress": "Your postal address",
+    "flatAddress": "Rented flat address (Mietobjekt)",
+    "landlordName": "Landlord / property manager name",
+    "landlordAddress": "Landlord postal address",
+    "city": "City",
+    "replyBy": "Reply deadline",
+    "toggleFindingsTitle": "Include flagged reasons",
+    "toggleItemsTitle": "Items to request receipts for",
+    "germanHeading": "German letter (sent to landlord)",
+    "englishHeading": "English meaning (for you)",
+    "downloadPdf": "Download PDF",
+    "markSent": "Mark as sent",
+    "sentConfirmed": "Marked sent ({date})",
+    "registeredMailNote": "Tip: Send your letter by registered mail (Einschreiben) and keep the postal receipt.",
+    "fillFieldsError": "Please fill in all name and address fields before downloading the PDF.",
+    "generateError": "Could not generate the PDF letter. Please try again."
+  },
+  "contract": {
+    "title": "Add your rental contract for a deeper check",
+    "subtitle": "We check which cost items on your utility bill are actually mentioned in your contract (Mietvertrag).",
+    "backToCase": "Back to case dashboard",
+    "analyzeButton": "Check my contract",
+    "analyzing": "Reading rental contract…",
+    "checklistTitle": "Contract vs. utility bill",
+    "disclaimer": "If an item is marked as not found, it means it wasn't explicitly spotted in the uploaded pages—worth double-checking.",
+    "coveredBetrKV": "Covered by BetrKV reference",
+    "coveredListed": "Named in contract",
+    "notFound": "Not found in contract — worth checking",
+    "quotesTitle": "Exact sentences from your contract",
+    "error": "Could not analyze the contract. Please check your files and try again."
   }
 }

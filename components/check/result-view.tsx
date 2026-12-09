@@ -31,6 +31,7 @@ interface ResultViewProps {
   perM2Month: number;
   items: RuleBillItem[];
   findings: StoredFinding[];
+  contractMissingIndices?: number[];
 }
 
 const STATUS_RANK: Record<FindingStatus, number> = { likely_error: 0, check: 1, fine: 2 };
@@ -41,11 +42,14 @@ export function ResultView(props: ResultViewProps) {
   const [modalOpen, setModalOpen] = useState(false);
 
   const isClean = props.findings.length === 0 && props.savingsUpToEur <= 0;
+  const missingSet = new Set(props.contractMissingIndices ?? []);
   const itemsWithFindings = props.items.map((item, idx) => {
     const related = props.findings.filter((f) => f.itemsAffected.includes(idx));
-    const status: FindingStatus =
-      related.find((f) => f.status === "likely_error")?.status ?? related[0]?.status ?? "fine";
-    return { item, idx, related, status };
+    const contractMissing = missingSet.has(idx);
+    const status: FindingStatus = contractMissing
+      ? "likely_error"
+      : related.find((f) => f.status === "likely_error")?.status ?? related[0]?.status ?? "fine";
+    return { item, idx, related, status, contractMissing };
   });
 
   const sortedItems = [...itemsWithFindings].sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]);
@@ -116,7 +120,7 @@ export function ResultView(props: ResultViewProps) {
           <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("itemsTitle")}</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {sortedItems.map((entry) => (
-              <ItemCard key={entry.idx} item={entry.item} itemIndex={entry.idx} findings={entry.related} />
+              <ItemCard key={entry.idx} item={entry.item} itemIndex={entry.idx} findings={entry.related} contractMissing={entry.contractMissing} />
             ))}
           </div>
         </div>
@@ -167,7 +171,7 @@ export function ResultView(props: ResultViewProps) {
         </Button>
       </div>
 
-      <SaveCaseModal open={modalOpen} pdfHref={pdfHref} onClose={() => setModalOpen(false)} />
+      <SaveCaseModal checkId={props.checkId} open={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );
 }

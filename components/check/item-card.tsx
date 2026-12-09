@@ -23,6 +23,7 @@ interface ItemCardProps {
   item: RuleBillItem;
   itemIndex: number;
   findings: StoredFinding[];
+  contractMissing?: boolean;
 }
 
 function StatusIcon({ status }: { status: FindingStatus }) {
@@ -36,7 +37,7 @@ function StatusIcon({ status }: { status: FindingStatus }) {
 }
 
 /** One cost item card with status pill, one-line verdict, expandable explanation, and feedback. */
-export function ItemCard({ item, itemIndex, findings }: ItemCardProps) {
+export function ItemCard({ item, itemIndex, findings, contractMissing }: ItemCardProps) {
   const tResult = useTranslations("result");
   const tRules = useTranslations("rules");
   const tCat = useTranslations("confirm.categories");
@@ -45,7 +46,11 @@ export function ItemCard({ item, itemIndex, findings }: ItemCardProps) {
 
   const primary =
     findings.find((f) => f.status === "likely_error") ?? findings[0] ?? null;
-  const status: FindingStatus = primary ? primary.status : "fine";
+  const status: FindingStatus = contractMissing
+    ? "likely_error"
+    : primary
+      ? primary.status
+      : "fine";
 
   const statusText =
     status === "likely_error"
@@ -65,9 +70,11 @@ export function ItemCard({ item, itemIndex, findings }: ItemCardProps) {
     return out;
   }
 
-  const verdict = primary
-    ? tRules(`${primary.ruleId}.summary`, resolveValues(primary))
-    : tRules("fine.summary");
+  const verdict = contractMissing && (!primary || primary.status !== "likely_error")
+    ? tRules("contractMissing.summary")
+    : primary
+      ? tRules(`${primary.ruleId}.summary`, resolveValues(primary))
+      : tRules("fine.summary");
 
   async function sendFeedback(helpful: boolean) {
     setFeedbackSent(helpful);
@@ -150,7 +157,10 @@ export function ItemCard({ item, itemIndex, findings }: ItemCardProps) {
 
       {expanded && (
         <div className="flex flex-col gap-2 border-t border-[#E5E5E0] pt-3 text-sm text-[#6B6B6B]">
-          {findings.length === 0 ? (
+          {contractMissing && (
+            <p className="text-[#1A1A1A]">{tRules("contractMissing.explanation")}</p>
+          )}
+          {findings.length === 0 && !contractMissing ? (
             <p>{tRules("fine.explanation")}</p>
           ) : (
             findings.map((f, idx) => (

@@ -156,6 +156,19 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const months = Math.max(1, countBillingMonths(periodStart, periodEnd));
   const perM2Month = flatSizeM2 > 0 ? roundEur(totalCostEur / (flatSizeM2 * months)) : 0;
 
+  const rawJson = (billRow.raw_json ?? {}) as {
+    contractCheck?: { referencesBetrKV?: boolean; listedCostTypes?: string[] };
+  };
+  const contractCheck = rawJson.contractCheck;
+  const contractMissingIndices =
+    contractCheck && !contractCheck.referencesBetrKV
+      ? items
+          .map((item, idx) =>
+            contractCheck.listedCostTypes?.includes(item.category) ? -1 : idx,
+          )
+          .filter((idx) => idx >= 0)
+      : [];
+
   return (
     <section className="flex flex-col gap-4">
       <Stepper current="result" />
@@ -174,6 +187,7 @@ export default async function ResultPage({ params }: ResultPageProps) {
         perM2Month={perM2Month}
         items={items}
         findings={storedFindings}
+        contractMissingIndices={contractMissingIndices}
       />
     </section>
   );

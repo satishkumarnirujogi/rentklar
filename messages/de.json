@@ -4,6 +4,7 @@
   },
   "header": {
     "homeAria": "RentKlar Startseite",
+    "myCase": "Mein Fall",
     "languageLabel": "Sprache",
     "en": "EN",
     "de": "DE"
@@ -251,6 +252,10 @@
       "itemsTotal": "Positionssumme und Gesamtkosten",
       "balance": "Gesamtkosten minus Vorauszahlungen und Saldo",
       "advances": "monatlichen Vorauszahlungen und Gesamtvorauszahlung"
+    },
+    "contractMissing": {
+      "summary": "Im Mietvertrag nicht gefunden",
+      "explanation": "Diese Kostenart wurde im hochgeladenen Mietvertrag nicht ausdrücklich gefunden. Prüfen Sie, ob sie vereinbart ist."
     }
   },
   "result": {
@@ -297,5 +302,94 @@
     "closeModal": "Schließen",
     "notFound": "Diese Prüfung wurde nicht gefunden oder ist abgelaufen.",
     "backToUpload": "Neue Prüfung starten"
+  },
+  "saveModal": {
+    "title": "Fall speichern & Brief erstellen",
+    "subtitle": "Geben Sie Ihre E-Mail-Adresse für einen Login-Link ohne Passwort ein.",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "name@beispiel.de",
+    "remindersLabel": "Frist-Erinnerungen vor Ablauf der 12 Monate erhalten",
+    "consentLabel": "Ich stimme zu, dass RentKlar meine Falldaten für Erinnerungen und Briefe speichert",
+    "keepDocsLabel": "Hochgeladene Dokumente behalten (sonst Löschung nach 30 Tagen)",
+    "submit": "Login-Link senden",
+    "sending": "Link wird gesendet…",
+    "close": "Abbrechen",
+    "sentTitle": "Postfach prüfen",
+    "sentBody": "Wir haben einen Login-Link an {email} gesendet. Klicken Sie darauf, um Ihren Fall zu öffnen.",
+    "error": "Login-Link konnte nicht gesendet werden. Bitte prüfen Sie Ihre E-Mail."
+  },
+  "caseDashboard": {
+    "title": "Ihr gespeicherter Fall",
+    "timelineTitle": "Fall-Status",
+    "stages": {
+      "checked": "Geprüft",
+      "letter_sent": "Brief gesendet",
+      "replied": "Antwort erhalten",
+      "resolved": "Erledigt"
+    },
+    "summaryTitle": "Ergebnis-Übersicht",
+    "flaggedIssues": "{count, plural, =0 {Keine Auffälligkeiten} one {# Position prüfenswert} other {# Positionen prüfenswert}}",
+    "totalLabel": "von {total} € Gesamtkosten",
+    "viewFullResult": "Vollständige Auswertung öffnen",
+    "nextStepTitle": "Nächster Schritt",
+    "nextStepPrepare": "Erstellen Sie Ihren deutschen Widerspruch oder die Belegeinsicht mit englischer Übersetzung.",
+    "nextStepSent": "Brief am {date} als gesendet markiert. Wir fragen in 21 Tagen nach.",
+    "openLettersCta": "Briefe öffnen",
+    "addContractCta": "Mietvertrag prüfen",
+    "viewContractCta": "Vertragsprüfung ansehen",
+    "deadlinesTitle": "Widerspruchsfrist",
+    "daysLeft": "Noch {days} Tage",
+    "deadlinePassed": "Widerspruchsfrist abgelaufen",
+    "deadlineDate": "Fristende: {date}",
+    "documentsTitle": "Dokumente & Löschfristen",
+    "docsSummary": "Abrechnung hochgeladen · {letters, plural, =0 {0 Briefe} one {1 Brief} other {# Briefe}} erstellt",
+    "docsDeleteDate": "Dateien werden am {date} automatisch gelöscht",
+    "docsKeptWithCase": "Dokumente bleiben bis zur Falllöschung gespeichert",
+    "keepDocsToggle": "Dokumente behalten (30-Tage-Löschung deaktivieren)",
+    "caseDeleteDate": "Inaktive Falldaten werden am {date} gelöscht (mit 14 Tagen Vorwarnung).",
+    "deleteEverything": "Alles löschen",
+    "deleteConfirmText": "Diesen Fall und alle Dateien endgültig löschen?",
+    "cancel": "Abbrechen",
+    "confirmDelete": "Ja, alles löschen"
+  },
+  "letters": {
+    "title": "Ihre Briefe",
+    "backToCase": "Zurück zum Fall",
+    "objectionTitle": "Widerspruch",
+    "objectionSubtitle": "Für Fristüberschreitungen, Rechenfehler, nicht umlagefähige Kosten oder Heizungsregeln.",
+    "receiptsTitle": "Bitte um Belegeinsicht",
+    "receiptsSubtitle": "Einsicht in Rechnungen verlangen, besonders bei ungewöhnlich hohen Beträgen.",
+    "detailsTitle": "Angaben für den Brief",
+    "tenantName": "Ihr vollständiger Name",
+    "tenantAddress": "Ihre Postanschrift",
+    "flatAddress": "Mietobjekt (Adresse)",
+    "landlordName": "Name Vermieter / Hausverwaltung",
+    "landlordAddress": "Postanschrift Vermieter",
+    "city": "Ort",
+    "replyBy": "Antwortfrist",
+    "toggleFindingsTitle": "Begründungen auswählen",
+    "toggleItemsTitle": "Positionen für Belegeinsicht",
+    "germanHeading": "Deutscher Brief (für den Vermieter)",
+    "englishHeading": "Englische Bedeutung (für Sie)",
+    "downloadPdf": "PDF herunterladen",
+    "markSent": "Als gesendet markieren",
+    "sentConfirmed": "Gesendet ({date})",
+    "registeredMailNote": "Tipp: Versenden Sie den Brief per Einschreiben und bewahren Sie den Einlieferungsbeleg auf.",
+    "fillFieldsError": "Bitte füllen Sie alle Namens- und Adressfelder aus.",
+    "generateError": "Brief-PDF konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+  },
+  "contract": {
+    "title": "Mietvertrag für eine tiefere Prüfung hinzufügen",
+    "subtitle": "Wir prüfen, welche Positionen der Abrechnung ausdrücklich im Mietvertrag vereinbart sind.",
+    "backToCase": "Zurück zum Fall",
+    "analyzeButton": "Mietvertrag prüfen",
+    "analyzing": "Mietvertrag wird gelesen…",
+    "checklistTitle": "Mietvertrag vs. Abrechnung",
+    "disclaimer": "Wenn eine Position als nicht gefunden markiert ist, lohnt sich ein Blick in den Vertrag.",
+    "coveredBetrKV": "Über Verweis auf BetrKV abgedeckt",
+    "coveredListed": "Im Vertrag genannt",
+    "notFound": "Im Vertrag nicht gefunden — prüfen",
+    "quotesTitle": "Auszüge aus Ihrem Mietvertrag",
+    "error": "Mietvertrag konnte nicht ausgewertet werden. Bitte erneut versuchen."
   }
 }

@@ -1,8 +1,9 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitch } from "./language-switch";
+import { MyCaseLink } from "./my-case-link";
 
-/** Fixed header: logo top-left, EN/DE switch top-right. */
+/** Fixed header: logo top-left, My case + EN/DE switch top-right. */
 export function SiteHeader() {
   const brand = useTranslations("brand");
   const header = useTranslations("header");
@@ -17,7 +18,10 @@ export function SiteHeader() {
         >
           {brand("name")}
         </Link>
-        <LanguageSwitch />
+        <div className="flex items-center gap-4">
+          <MyCaseLink />
+          <LanguageSwitch />
+        </div>
       </div>
     </header>
   );

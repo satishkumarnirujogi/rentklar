@@ -52,7 +52,20 @@ OCR text:
 <<<${ocrText}>>>`;
 }
 
-/** Builds the batch category + English label mapping prompt for unknown German item names. */
+/** Builds Prompt #5 to extract agreed operating cost clauses from a rental contract. */
+export function buildContractPrompt(ocrText: string): string {
+  return `The text below is a German residential rental contract (Mietvertrag), from OCR.
+Find the section about operating costs (Betriebskosten / Nebenkosten).
+Return JSON: {"referencesBetrKV": boolean, "listedCostTypes": [category], "quotes": [string]}
+- referencesBetrKV is true if the contract refers to the Betriebskostenverordnung or § 2 BetrKV.
+- listedCostTypes uses the categories: heating, hot_water, cold_water_sewage, waste, street_cleaning, building_cleaning, caretaker, garden, lighting, chimney, insurance, property_tax, elevator, cable_tv, administration, repairs, reserves, bank_fees, other — only for costs the contract names.
+- quotes holds the exact sentences you used, so the user can check them.
+Return only JSON. Use only what is written.
+
+Contract text:
+<<<${ocrText}>>>`;
+}
+
 export function buildCategoryPrompt(names: string[]): string {
   return `Map each German utility bill item name to one category and a short English name.
 Categories: heating, hot_water, cold_water_sewage, waste, street_cleaning, building_cleaning,

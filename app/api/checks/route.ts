@@ -13,7 +13,10 @@ const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const UploadFactsSchema = z.object({
-  flatSizeM2: z.coerce.number().positive().max(2000),
+  flatSizeM2: z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? null : v),
+    z.coerce.number().positive().max(2000).nullable(),
+  ),
   monthlyAdvanceEur: z.preprocess(
     (v) => (v === "" || v === null || v === undefined ? null : v),
     z.coerce.number().min(0).max(50000).nullable(),

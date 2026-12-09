@@ -16,6 +16,7 @@ import type { FindingStatus } from "@/lib/schemas/finding";
 import { BillFindingCard } from "./bill-finding-card";
 import { ItemCard, type StoredFinding } from "./item-card";
 import { SaveCaseModal } from "./save-case-modal";
+import { StatusLegend } from "./status-legend";
 
 interface ResultViewProps {
   checkId: string;
@@ -28,7 +29,7 @@ interface ResultViewProps {
   daysLeft: number;
   totalCostEur: number;
   savingsUpToEur: number;
-  perM2Month: number;
+  perM2Month: number | null;
   items: RuleBillItem[];
   findings: StoredFinding[];
   contractMissingIndices?: number[];
@@ -104,6 +105,8 @@ export function ResultView(props: ResultViewProps) {
         onSelectItem={scrollToItem}
       />
 
+      <StatusLegend />
+
       {billLevelFindings.length > 0 && (
         <div className="flex flex-col gap-3">
           <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("billChecksTitle")}</h2>
@@ -126,16 +129,23 @@ export function ResultView(props: ResultViewProps) {
         </div>
 
         <aside className="flex flex-col gap-4 lg:col-span-4">
-          <BenchmarkGauge
-            title={t("gaugeTitle")}
-            youLabel={t("gaugeYou", { value: props.perM2Month.toFixed(2) })}
-            typicalLabel={t("gaugeTypical", {
-              low: OVERALL_BENCHMARK_RANGE.lowEurPerM2Month.toFixed(2),
-              high: OVERALL_BENCHMARK_RANGE.highEurPerM2Month.toFixed(2),
-              avg: OVERALL_BENCHMARK_RANGE.averageEurPerM2Month.toFixed(2),
-            })}
-            perM2Month={props.perM2Month}
-          />
+          {props.perM2Month !== null ? (
+            <BenchmarkGauge
+              title={t("gaugeTitle")}
+              youLabel={t("gaugeYou", { value: props.perM2Month.toFixed(2) })}
+              typicalLabel={t("gaugeTypical", {
+                low: OVERALL_BENCHMARK_RANGE.lowEurPerM2Month.toFixed(2),
+                high: OVERALL_BENCHMARK_RANGE.highEurPerM2Month.toFixed(2),
+                avg: OVERALL_BENCHMARK_RANGE.averageEurPerM2Month.toFixed(2),
+              })}
+              perM2Month={props.perM2Month}
+            />
+          ) : (
+            <div className="flex flex-col gap-2 rounded-[12px] border border-[#E5E5E0] bg-white p-6">
+              <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("gaugeTitle")}</h2>
+              <p className="text-sm text-[#6B6B6B]">{t("gaugeMissingFlatSize")}</p>
+            </div>
+          )}
           <div className="flex flex-col gap-2 rounded-[12px] border border-[#E5E5E0] bg-white p-6">
             <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("limitsTitle")}</h2>
             <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#6B6B6B]">

@@ -5,15 +5,16 @@ import { countBillingMonths, type RuleInput } from "./types";
 /** R8: Flags operating costs clearly above typical German Betriebskostenspiegel values. */
 export function checkR8Plausibility(input: RuleInput): Finding[] {
   const months = countBillingMonths(input.bill.periodStart, input.bill.periodEnd);
-  if (input.flatSizeM2 <= 0 || months <= 0) return [];
+  if (!input.flatSizeM2 || input.flatSizeM2 <= 0 || months <= 0) return [];
 
+  const flatSizeM2 = input.flatSizeM2;
   const findings: Finding[] = [];
 
   input.bill.items.forEach((item, index) => {
     const benchmark = CATEGORY_BENCHMARKS[item.category];
     if (!benchmark || item.tenantShareEur <= 0) return;
 
-    const perM2Month = item.tenantShareEur / (input.flatSizeM2 * months);
+    const perM2Month = item.tenantShareEur / (flatSizeM2 * months);
     if (perM2Month <= benchmark.flagAboveEurPerM2Month) return;
 
     findings.push({

@@ -8,5 +8,5 @@ export function proxy(request: Parameters<typeof handleI18nRouting>[0]) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|auth|_next|_vercel|.*\\..*).*)"],
 };

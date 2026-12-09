@@ -114,13 +114,11 @@ export function UploadForm() {
     });
   }
 
-  const flatSizeNum = Number.parseFloat(flatSizeM2);
-  const canSubmit =
-    items.length > 0 &&
-    Number.isFinite(flatSizeNum) &&
-    flatSizeNum > 0 &&
-    !converting &&
-    !submitting;
+  const flatSizeTrimmed = flatSizeM2.trim();
+  const flatSizeNum = flatSizeTrimmed ? Number.parseFloat(flatSizeTrimmed) : null;
+  const flatSizeValid =
+    flatSizeNum === null || (Number.isFinite(flatSizeNum) && flatSizeNum > 0);
+  const canSubmit = items.length > 0 && flatSizeValid && !converting && !submitting;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -134,7 +132,9 @@ export function UploadForm() {
       for (const item of items) {
         formData.append("files", item.file);
       }
-      formData.append("flatSizeM2", String(flatSizeNum));
+      if (flatSizeNum !== null) {
+        formData.append("flatSizeM2", String(flatSizeNum));
+      }
       if (monthlyAdvanceEur.trim()) {
         formData.append("monthlyAdvanceEur", monthlyAdvanceEur.trim());
       }

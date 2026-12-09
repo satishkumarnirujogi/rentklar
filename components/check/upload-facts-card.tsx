@@ -42,12 +42,16 @@ export function UploadFactsCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-medium text-[#1A1A1A]">
-          <span>{t("flatSizeLabel")}</span>
+          <span>
+            {t("flatSizeLabel")}{" "}
+            <span className="font-normal text-[#6B6B6B]">
+              ({t("monthlyAdvanceOptional")})
+            </span>
+          </span>
           <input
             type="number"
             step="0.1"
             min="1"
-            required
             value={flatSizeM2}
             onChange={(e) => onFlatSizeChange(e.target.value)}
             placeholder={t("flatSizePlaceholder")}

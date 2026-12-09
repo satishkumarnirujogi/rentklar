@@ -54,10 +54,16 @@ describe("R8: Plausibility vs Betriebskostenspiegel", () => {
     expect(findings[0]?.itemsAffected).toEqual([0]);
   });
 
-  it("skips categories without benchmark data such as other or administration", () => {
+  it("skips categories without benchmark data or when flatSizeM2 is omitted (null)", () => {
     const input = makeInput([
       { ...baseItem, nameDe: "Sonstiges", nameEn: "Other", category: "other", tenantShareEur: 900 },
     ]);
     expect(checkR8Plausibility(input)).toEqual([]);
+
+    const noArea = makeInput([
+      { ...baseItem, nameDe: "Müllabfuhr", nameEn: "Waste collection", category: "waste", tenantShareEur: 540 },
+    ]);
+    noArea.flatSizeM2 = null;
+    expect(checkR8Plausibility(noArea)).toEqual([]);
   });
 });

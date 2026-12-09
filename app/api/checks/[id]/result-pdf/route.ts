@@ -77,7 +77,8 @@ export async function GET(
     sourcePage: Number(row.source_page ?? 1),
   }));
 
-  const flatSizeM2 = Number(check.flat_size_m2);
+  const flatSizeM2 =
+    check.flat_size_m2 === null ? null : Number(check.flat_size_m2);
   const periodStart = String(billRow.period_start);
   const periodEnd = String(billRow.period_end);
   const totalCostEur = Number(billRow.total_cost_eur);
@@ -157,7 +158,8 @@ export async function GET(
   });
 
   const months = Math.max(1, countBillingMonths(periodStart, periodEnd));
-  const perM2Month = flatSizeM2 > 0 ? totalCostEur / (flatSizeM2 * months) : 0;
+  const perM2Month =
+    flatSizeM2 && flatSizeM2 > 0 ? totalCostEur / (flatSizeM2 * months) : null;
 
   const pdfBuffer = await renderToBuffer(
     ResultPdfDocument({

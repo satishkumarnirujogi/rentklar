@@ -235,7 +235,8 @@ export async function POST(
 
   const engineResult = runAllRules({
     bill,
-    flatSizeM2: Number(checkRow.flat_size_m2),
+    flatSizeM2:
+      checkRow.flat_size_m2 === null ? null : Number(checkRow.flat_size_m2),
     monthlyAdvanceEur:
       checkRow.monthly_advance_eur === null
         ? null

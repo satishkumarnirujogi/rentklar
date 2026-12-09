@@ -9,7 +9,7 @@ export interface RuleBillItem extends BillItem {
 
 export interface RuleInput {
   bill: Omit<Bill, "items"> & { items: RuleBillItem[] };
-  flatSizeM2: number;
+  flatSizeM2: number | null;
   monthlyAdvanceEur: number | null;
   receivedOn: string;
   moveInOn: string | null;

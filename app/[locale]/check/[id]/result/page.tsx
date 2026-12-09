@@ -101,7 +101,8 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const periodEnd = String(billRow.period_end);
   const totalCostEur = Number(billRow.total_cost_eur);
   const receivedOn = String(check.received_on);
-  const flatSizeM2 = Number(check.flat_size_m2);
+  const flatSizeM2 =
+    check.flat_size_m2 === null ? null : Number(check.flat_size_m2);
 
   const engine = runAllRules({
     flatSizeM2,
@@ -154,7 +155,10 @@ export default async function ResultPage({ params }: ResultPageProps) {
   const objectionDeadline = addMonthsIso(receivedOn, 12);
   const daysLeft = diffDaysUtc(todayIso, objectionDeadline);
   const months = Math.max(1, countBillingMonths(periodStart, periodEnd));
-  const perM2Month = flatSizeM2 > 0 ? roundEur(totalCostEur / (flatSizeM2 * months)) : 0;
+  const perM2Month =
+    flatSizeM2 && flatSizeM2 > 0
+      ? roundEur(totalCostEur / (flatSizeM2 * months))
+      : null;
 
   const rawJson = (billRow.raw_json ?? {}) as {
     contractCheck?: { referencesBetrKV?: boolean; listedCostTypes?: string[] };

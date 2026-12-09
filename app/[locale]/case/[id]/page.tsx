@@ -74,7 +74,8 @@ export default async function CasePage({ params }: CasePageProps) {
   }));
 
   const engine = runAllRules({
-    flatSizeM2: Number(check.flat_size_m2),
+    flatSizeM2:
+      check.flat_size_m2 === null ? null : Number(check.flat_size_m2),
     monthlyAdvanceEur:
       check.monthly_advance_eur === null ? null : Number(check.monthly_advance_eur),
     receivedOn: String(check.received_on),

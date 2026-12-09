@@ -34,7 +34,7 @@ describe("R5: Heating split (§ 7 HeizkostenV)", () => {
     expect(checkR5HeatingSplit(makeInput(50, 50))).toEqual([]);
   });
 
-  it("flags check (with 0 € claimed) when usage share is outside 50–70%", () => {
+  it("flags check (with 0 € claimed) when usage share is outside 50 to 70%", () => {
     const findings = checkR5HeatingSplit(makeInput(30, 70));
     expect(findings).toHaveLength(1);
     expect(findings[0]?.ruleId).toBe("R5");

@@ -3,18 +3,26 @@
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 
 interface SaveCaseModalProps {
   checkId: string;
   open: boolean;
   onClose: () => void;
+  onSavedImmediately?: () => void;
 }
 
 /** Screen 6 modal: captures email + retention consent and sends magic login link. */
-export function SaveCaseModal({ checkId, open, onClose }: SaveCaseModalProps) {
+export function SaveCaseModal({
+  checkId,
+  open,
+  onClose,
+  onSavedImmediately,
+}: SaveCaseModalProps) {
   const t = useTranslations("saveModal");
   const locale = useLocale();
+  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [remindersEnabled, setRemindersEnabled] = useState(true);
@@ -48,6 +56,13 @@ export function SaveCaseModal({ checkId, open, onClose }: SaveCaseModalProps) {
         setErrorMsg(t("error"));
         return;
       }
+      const data = (await res.json()) as { savedImmediately?: boolean };
+      if (data.savedImmediately) {
+        onSavedImmediately?.();
+        onClose();
+        router.push(`/case/${checkId}`);
+        return;
+      }
       setSent(true);
     } catch {
       setErrorMsg(t("error"));
@@ -67,13 +82,9 @@ export function SaveCaseModal({ checkId, open, onClose }: SaveCaseModalProps) {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2 text-[#1E8E5A]">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-[18px] font-semibold text-[#1A1A1A]">
-                {t("sentTitle")}
-              </h2>
+              <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("sentTitle")}</h2>
             </div>
-            <p className="text-base text-[#6B6B6B]">
-              {t("sentBody", { email })}
-            </p>
+            <p className="text-base text-[#6B6B6B]">{t("sentBody", { email })}</p>
             <div className="flex justify-end">
               <Button type="button" variant="secondary" onClick={onClose}>
                 {t("close")}
@@ -84,9 +95,7 @@ export function SaveCaseModal({ checkId, open, onClose }: SaveCaseModalProps) {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               <Mail className="h-5 w-5 text-[#1F4FD8]" aria-hidden="true" />
-              <h2 className="text-[18px] font-semibold text-[#1A1A1A]">
-                {t("title")}
-              </h2>
+              <h2 className="text-[18px] font-semibold text-[#1A1A1A]">{t("title")}</h2>
             </div>
             <p className="text-sm text-[#6B6B6B]">{t("subtitle")}</p>
 

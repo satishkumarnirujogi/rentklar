@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-/** Landing page sections 2–6: How it works, What we check, What we don't, Privacy, and FAQ. */
+/** Landing page sections 2 to 6: How it works, What we check, What we don't, Privacy, and FAQ. */
 export function LandingSections() {
   const t = useTranslations("landing");
 

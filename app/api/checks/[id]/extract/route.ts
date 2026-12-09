@@ -150,13 +150,21 @@ export async function POST(
       return NextResponse.json({ error: "db_error" }, { status: 500 });
     }
 
-    await admin
+    const { data: currentCheck } = await admin
       .from("checks")
-      .update({
-        status: "extracted",
-        last_activity_at: new Date().toISOString(),
-      })
-      .eq("id", id);
+      .select("flat_size_m2")
+      .eq("id", id)
+      .maybeSingle();
+
+    const checkPatch: Record<string, unknown> = {
+      status: "extracted",
+      last_activity_at: new Date().toISOString(),
+    };
+    if (currentCheck?.flat_size_m2 === null && bill.flatSizeM2 && bill.flatSizeM2 > 0) {
+      checkPatch.flat_size_m2 = bill.flatSizeM2;
+    }
+
+    await admin.from("checks").update(checkPatch).eq("id", id);
 
     return NextResponse.json({ bill, items, crossCheckFlags }, { status: 200 });
   } catch {

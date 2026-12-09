@@ -43,12 +43,21 @@ export default async function HomePage({ params }: HomePageProps) {
             {t("title")}
           </h1>
           <p className="text-[18px] text-[#6B6B6B]">{t("subtitle")}</p>
-          <Link
-            href="/check/upload"
-            className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#1F4FD8] px-6 text-base font-medium text-white hover:bg-[#183FA8] fade-transition"
-          >
-            {t("ctaLabel")}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/check/upload"
+              className="inline-flex h-12 items-center justify-center rounded-[8px] bg-[#1F4FD8] px-6 text-base font-medium text-white hover:bg-[#183FA8] fade-transition"
+            >
+              {t("ctaLabel")}
+            </Link>
+            <Link
+              href="/auth"
+              className="inline-flex h-12 items-center justify-center rounded-[8px] border border-[#E5E5E0] bg-white px-5 text-base font-medium text-[#1A1A1A] hover:bg-[#FAFAF7] fade-transition"
+            >
+              {t("signInCta")}
+            </Link>
+          </div>
+          <p className="text-sm text-[#6B6B6B]">{t("retentionNote")}</p>
         </div>
 
         <div className="lg:col-span-6">

@@ -46,7 +46,7 @@ function computeSavingsUpTo(findings: Finding[], totalCostEur: number): number {
   return Math.max(0, Math.min(roundEur(totalCostEur), rawTotal));
 }
 
-/** Runs deterministic rules R1–R8 against confirmed bill data and computes deduplicated savings. */
+/** Runs deterministic rules R1 to R8 against confirmed bill data and computes deduplicated savings. */
 export function runAllRules(input: RuleInput): RulesEngineResult {
   const findings: Finding[] = [
     ...checkR1Delivery(input),

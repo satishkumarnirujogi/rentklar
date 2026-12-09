@@ -50,7 +50,7 @@ function formatFindingParagraph(finding: Finding): LetterParagraph | null {
   }
 }
 
-/** Filters findings eligible for the Widerspruch letter (R1–R7 only). */
+/** Filters findings eligible for the Widerspruch letter (R1 to R7 only). */
 export function getObjectionFindings(findings: Finding[]): Finding[] {
   return findings.filter((f) => f.ruleId !== "R8");
 }

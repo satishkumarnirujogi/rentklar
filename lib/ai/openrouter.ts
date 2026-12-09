@@ -70,6 +70,8 @@ export async function callOpenRouter(
     model: options.model,
     messages: options.messages,
     temperature: options.temperature ?? 0,
+    top_p: 1,
+    seed: 42,
     provider: {
       data_collection: "deny",
     },

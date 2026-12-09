@@ -193,7 +193,13 @@ export function ConfirmForm({ checkId }: { checkId: string }) {
         )}
 
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Button type="button" variant="secondary" disabled={reReading || submitting} onClick={() => void handleReRead()}>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={reReading || submitting}
+            onClick={() => void handleReRead()}
+            className="border-[#C93B3B] text-[#C93B3B] hover:bg-[#FDEEEE]"
+          >
             {reReading ? t("reReading") : t("reReadButton")}
           </Button>
           <Button type="submit" disabled={submitting || reReading}>

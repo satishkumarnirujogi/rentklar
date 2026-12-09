@@ -38,6 +38,7 @@ export const BillSchema = z.object({
   periodStart: isoDateSchema,
   periodEnd: isoDateSchema,
   billDate: isoDateSchema.nullable(),
+  flatSizeM2: z.number().positive().max(2000).nullable().optional(),
   totalCostEur: z.number(),
   advancesPaidEur: z.number(),
   balanceEur: z.number(),

@@ -1,37 +1,68 @@
-import { NextResponse } from "next/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { EmailOtpType } from "@supabase/supabase-js";
+import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { addMonthsIso } from "@/lib/rules/types";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import {
+  CHECK_COOKIE_NAME,
+  verifyCheckCookiePayload,
+} from "@/lib/auth/check-cookie-core";
+import { attachCheckToUser } from "@/lib/auth/save-check";
 
 export const runtime = "nodejs";
 
 const UuidSchema = z.string().uuid();
+const PENDING_SAVE_COOKIE = "rk_pending_save";
 
-function subtractDaysIso(iso: string, days: number): string {
-  const [y, m, d] = iso.split("-").map((n) => Number.parseInt(n, 10));
-  const dt = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
-  dt.setUTCDate(dt.getUTCDate() - days);
-  return dt.toISOString().slice(0, 10);
+interface PendingSaveCookie {
+  checkId?: string;
+  keepDocuments?: boolean;
+  remindersEnabled?: boolean;
+  locale?: string;
 }
 
-function addDaysIsoTimestamp(isoTimestamp: string, days: number): string {
-  const ms = Date.parse(isoTimestamp);
-  return new Date(ms + days * 86_400_000).toISOString();
-}
-
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const otpType = url.searchParams.get("type") as EmailOtpType | null;
-  const checkId = url.searchParams.get("checkId");
-  const keepDocuments = url.searchParams.get("keepDocuments") === "1";
-  const remindersEnabled = url.searchParams.get("reminders") !== "0";
-  const locale = url.searchParams.get("locale") === "de" ? "de" : "en";
 
-  const supabase = await createServerSupabaseClient();
+  let pending: PendingSaveCookie = {};
+  const pendingRaw = request.cookies.get(PENDING_SAVE_COOKIE)?.value;
+  if (pendingRaw) {
+    try {
+      pending = JSON.parse(pendingRaw) as PendingSaveCookie;
+    } catch {
+      pending = {};
+    }
+  }
+
+  const locale =
+    url.searchParams.get("locale") === "de" || pending.locale === "de"
+      ? "de"
+      : "en";
+
+  const cookiesToApply: Array<{
+    name: string;
+    value: string;
+    options: CookieOptions;
+  }> = [];
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(list) {
+          for (const item of list) {
+            cookiesToApply.push(item);
+          }
+        },
+      },
+    },
+  );
 
   if (code) {
     await supabase.auth.exchangeCodeForSession(code);
@@ -43,71 +74,48 @@ export async function GET(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
-    return NextResponse.redirect(new URL(`/${locale}`, url.origin));
-  }
+  let targetPath = `/${locale}/auth`;
 
-  if (checkId && UuidSchema.safeParse(checkId).success) {
-    const admin = createAdminClient();
-    const { data: check } = await admin
-      .from("checks")
-      .select("id, user_id, received_on")
-      .eq("id", checkId)
-      .maybeSingle();
+  if (user) {
+    let checkId = url.searchParams.get("checkId") ?? pending.checkId ?? null;
+    const keepDocuments =
+      url.searchParams.get("keepDocuments") !== null
+        ? url.searchParams.get("keepDocuments") === "1"
+        : Boolean(pending.keepDocuments);
+    const remindersEnabled =
+      url.searchParams.get("reminders") !== null
+        ? url.searchParams.get("reminders") !== "0"
+        : pending.remindersEnabled !== false;
 
-    if (check && (check.user_id === null || check.user_id === user.id)) {
-      const nowIso = new Date().toISOString();
-
-      await admin
-        .from("checks")
-        .update({
-          user_id: user.id,
-          saved_at: nowIso,
-          last_activity_at: nowIso,
-          keep_documents: keepDocuments,
-          data_delete_after: null,
-        })
-        .eq("id", checkId);
-
-      const { data: docs } = await admin
-        .from("documents")
-        .select("id, created_at")
-        .eq("check_id", checkId);
-
-      for (const doc of docs ?? []) {
-        await admin
-          .from("documents")
-          .update({
-            delete_after: keepDocuments
-              ? null
-              : addDaysIsoTimestamp(String(doc.created_at), 30),
-          })
-          .eq("id", doc.id);
+    if (!checkId || !UuidSchema.safeParse(checkId).success) {
+      const secret = process.env.APP_SECRET ?? "";
+      const guestIds = verifyCheckCookiePayload(
+        request.cookies.get(CHECK_COOKIE_NAME)?.value,
+        secret,
+      );
+      const latestGuest = guestIds[guestIds.length - 1];
+      if (latestGuest && UuidSchema.safeParse(latestGuest).success) {
+        checkId = latestGuest;
       }
+    }
 
-      if (remindersEnabled) {
-        const deadline = addMonthsIso(String(check.received_on), 12);
-        const dueOn = subtractDaysIso(deadline, 30);
-
-        const { data: existingReminder } = await admin
-          .from("reminders")
-          .select("id")
-          .eq("check_id", checkId)
-          .eq("kind", "objection_deadline")
-          .maybeSingle();
-
-        if (!existingReminder) {
-          await admin.from("reminders").insert({
-            check_id: checkId,
-            kind: "objection_deadline",
-            due_on: dueOn,
-          });
-        }
-      }
-
-      return NextResponse.redirect(new URL(`/${locale}/case/${checkId}`, url.origin));
+    if (checkId && UuidSchema.safeParse(checkId).success) {
+      const attached = await attachCheckToUser({
+        checkId,
+        userId: user.id,
+        keepDocuments,
+        remindersEnabled,
+      });
+      targetPath = attached ? `/${locale}/case/${checkId}` : `/${locale}/case`;
+    } else {
+      targetPath = `/${locale}/case`;
     }
   }
 
-  return NextResponse.redirect(new URL(`/${locale}/case`, url.origin));
+  const response = NextResponse.redirect(new URL(targetPath, url.origin));
+  for (const { name, value, options } of cookiesToApply) {
+    response.cookies.set(name, value, options);
+  }
+  response.cookies.delete(PENDING_SAVE_COOKIE);
+  return response;
 }

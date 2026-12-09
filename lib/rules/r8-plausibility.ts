@@ -27,7 +27,7 @@ export function checkR8Plausibility(input: RuleInput): Finding[] {
       values: {
         itemEn: item.nameEn || item.nameDe,
         perM2: perM2Month.toFixed(2),
-        typicalRange: `${benchmark.lowEurPerM2Month.toFixed(2)}–${benchmark.highEurPerM2Month.toFixed(2)} €/m²`,
+        typicalRange: `${benchmark.lowEurPerM2Month.toFixed(2)} to ${benchmark.highEurPerM2Month.toFixed(2)} €/m²`,
       },
       legalRef: "Benchmark data",
     });

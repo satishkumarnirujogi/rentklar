@@ -1,19 +1,24 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { getAuthenticatedUser } from "@/lib/auth/case-owner";
 import {
   assertCheckAccess,
   UnauthorizedCheckError,
 } from "@/lib/auth/check-cookie";
+import { attachCheckToUser } from "@/lib/auth/save-check";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
+export const PENDING_SAVE_COOKIE = "rk_pending_save";
+
 const UuidSchema = z.string().uuid();
 const SaveCaseSchema = z.object({
-  email: z.string().trim().email(),
-  remindersEnabled: z.boolean(),
-  consentStore: z.literal(true),
-  keepDocuments: z.boolean(),
+  email: z.string().trim().email().optional(),
+  remindersEnabled: z.boolean().default(true),
+  consentStore: z.literal(true).default(true),
+  keepDocuments: z.boolean().default(false),
   locale: z.enum(["en", "de"]).optional(),
 });
 
@@ -59,12 +64,51 @@ export async function POST(
   }
 
   const { email, remindersEnabled, keepDocuments, locale } = parsed.data;
+
+  // If the user is already signed in, attach the case immediately without sending another email.
+  const currentUser = await getAuthenticatedUser();
+  if (currentUser) {
+    const attached = await attachCheckToUser({
+      checkId: id,
+      userId: currentUser.id,
+      keepDocuments,
+      remindersEnabled,
+    });
+    if (!attached) {
+      return NextResponse.json({ error: "save_failed" }, { status: 409 });
+    }
+    return NextResponse.json({ ok: true, savedImmediately: true, caseId: id });
+  }
+
+  if (!email) {
+    return NextResponse.json({ error: "email_required" }, { status: 400 });
+  }
+
+  const resolvedLocale = locale ?? "en";
   const origin = resolveOrigin(request);
   const redirectUrl = new URL("/auth/callback", origin);
   redirectUrl.searchParams.set("checkId", id);
   redirectUrl.searchParams.set("keepDocuments", keepDocuments ? "1" : "0");
   redirectUrl.searchParams.set("reminders", remindersEnabled ? "1" : "0");
-  redirectUrl.searchParams.set("locale", locale ?? "en");
+  redirectUrl.searchParams.set("locale", resolvedLocale);
+
+  const cookieStore = await cookies();
+  cookieStore.set(
+    PENDING_SAVE_COOKIE,
+    JSON.stringify({
+      checkId: id,
+      keepDocuments,
+      remindersEnabled,
+      locale: resolvedLocale,
+    }),
+    {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60,
+    },
+  );
 
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.auth.signInWithOtp({
@@ -79,5 +123,5 @@ export async function POST(
     return NextResponse.json({ error: "otp_failed" }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, savedImmediately: false });
 }

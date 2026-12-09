@@ -49,7 +49,7 @@ const sampleFindings: Finding[] = [
     itemsAffected: [1],
     summaryKey: "rules.R8.summary",
     explanationKey: "rules.R8.explanation",
-    values: { itemEn: "Waste collection", perM2: "0.75", typicalRange: "0.10–0.28 €/m²" },
+    values: { itemEn: "Waste collection", perM2: "0.75", typicalRange: "0.10 to 0.28 €/m²" },
     legalRef: "Benchmark data",
   },
 ];

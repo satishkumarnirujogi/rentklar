@@ -114,6 +114,12 @@ export function CaseDashboard(props: CaseDashboardProps) {
                 >
                   {props.hasContract ? t("viewContractCta") : t("addContractCta")}
                 </Link>
+                <Link
+                  href={`/case/${props.caseId}/outcome`}
+                  className="inline-flex h-11 items-center justify-center rounded-[8px] border border-[#E5E5E0] bg-white px-4 py-2.5 text-base font-medium text-[#1A1A1A] hover:bg-[#FAFAF7] fade-transition"
+                >
+                  {t("recordOutcomeCta")}
+                </Link>
               </div>
             </CardContent>
           </Card>

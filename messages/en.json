@@ -17,6 +17,7 @@
   },
   "home": {
     "badge": "Free utility bill check",
+    "savedCounter": "{amount} € in savings reported by tenants",
     "title": "Is your Nebenkosten bill correct? Find out in 2 minutes.",
     "subtitle": "Free. In English. No account needed.",
     "ctaLabel": "Check my bill"
@@ -337,6 +338,7 @@
     "openLettersCta": "Open letters",
     "addContractCta": "Add rental contract",
     "viewContractCta": "View contract check",
+    "recordOutcomeCta": "Record outcome",
     "deadlinesTitle": "Objection deadline",
     "daysLeft": "{days} days left",
     "deadlinePassed": "Objection window closed",
@@ -391,5 +393,73 @@
     "notFound": "Not found in contract — worth checking",
     "quotesTitle": "Exact sentences from your contract",
     "error": "Could not analyze the contract. Please check your files and try again."
+  },
+  "outcome": {
+    "title": "How did your landlord respond?",
+    "subtitle": "Your anonymous result helps improve RentKlar and tracks total money saved by tenants.",
+    "question": "Choose the current status of your case",
+    "corrected": "Landlord corrected it",
+    "waiting": "Still waiting",
+    "refused": "Landlord refused",
+    "howMuchLabel": "How much did you save? (€)",
+    "howMuchPlaceholder": "e.g. 214",
+    "submit": "Save outcome",
+    "saving": "Saving…",
+    "thankYouTitle": "Thank you for sharing your outcome",
+    "thankYouBody": "We updated your case status.",
+    "totalSavedBanner": "Total savings reported by all RentKlar users: {amount} €",
+    "error": "Could not save your outcome. Please try again."
+  },
+  "admin": {
+    "title": "Admin dashboard",
+    "funnelUploads": "Uploads",
+    "funnelExtracted": "Extracted",
+    "funnelConfirmed": "Confirmed",
+    "funnelSaved": "Saved cases",
+    "funnelLetters": "Letters created",
+    "funnelSent": "Letters sent",
+    "funnelOutcomes": "Outcomes",
+    "funnelTotalSaved": "Total saved",
+    "feedbackTitle": "Rule feedback (+helpful / -not helpful)",
+    "noFeedback": "No feedback recorded yet.",
+    "recentTitle": "Recent checks (anonymized IDs only)",
+    "savedYes": "Saved",
+    "savedNo": "Guest"
+  },
+  "legal": {
+    "impressum": {
+      "title": "Impressum",
+      "providerTitle": "Information pursuant to § 5 DDG",
+      "providerBody": "[Your Full Name / Legal Entity]\n[Street and House Number]\n[Postal Code and City, Germany]",
+      "contactBody": "Contact: [Your Email Address] · [Optional Phone Number]",
+      "disclaimerBody": "RentKlar provides automated general information and document templates. It is not a law firm and does not provide legal advice under the German Legal Services Act (RDG)."
+    },
+    "privacy": {
+      "title": "Privacy Policy (Datenschutzerklärung)",
+      "overviewTitle": "Privacy-first processing in the EU",
+      "overviewBody": "All core application data and uploaded documents are stored in the European Union (Frankfurt, Germany). We do not use tracking cookies.",
+      "aiBody": "Uploaded bills and rental contracts are sent to OpenRouter with zero-data-retention enabled solely to extract text and structure numbers. Providers are restricted from storing or training on your documents.",
+      "retentionTitle": "Data retention schedule",
+      "ret1": "• Guest checks & uploaded files: automatically deleted 24 hours after upload.",
+      "ret2": "• Saved case documents: deleted 30 days after upload unless you enable 'Keep my documents'.",
+      "ret3": "• Closed cases: deleted 3 months after the case is closed.",
+      "ret4": "• Inactive saved cases: deleted 12 months after last activity (with a warning email 14 days prior).",
+      "ret5": "• Delete anytime: use 'Delete everything' on your case dashboard to remove all files, data, and your account immediately. Database backups rotate out automatically within a few days.",
+      "processorsTitle": "Data processors & your rights",
+      "procSupabase": "• Supabase (Frankfurt, EU): database, private file storage, magic-link authentication.",
+      "procVercel": "• Vercel: web application hosting.",
+      "procOpenRouter": "• OpenRouter (zero-data-retention mode): OCR and JSON extraction.",
+      "procResend": "• Resend: transactional login links and deadline reminders.",
+      "procUpstash": "• Upstash Redis: IP-based rate limiting.",
+      "procTelemetry": "• PostHog (EU Cloud, cookieless) & Sentry: anonymous funnel counts and crash errors with zero personal data or document text.",
+      "rightsBody": "Under GDPR you have the right to access, rectify, export, or erase your personal data at any time."
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "notAdviceTitle": "Information only — not legal advice",
+      "notAdviceBody": "RentKlar provides general information on German operating cost rules (BGB, BetrKV, HeizkostenV, CO2KostAufG) and template letters. It is not legal advice and never acts as your representative toward a landlord.",
+      "scopeBody": "You are responsible for verifying all extracted numbers against your original bill before downloading or sending any letter. For individual legal disputes, please contact a local tenants' association (Mieterverein) or a qualified lawyer.",
+      "fairUseBody": "Free usage is limited to 5 checks per IP address per day, up to 10 pages and 15 MB per check."
+    }
   }
 }

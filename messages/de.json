@@ -17,6 +17,7 @@
   },
   "home": {
     "badge": "Kostenlose Prüfung",
+    "savedCounter": "{amount} € gemeldete Ersparnis von Mieterinnen & Mietern",
     "title": "Stimmt Ihre Nebenkostenabrechnung? Finden Sie es in 2 Minuten heraus.",
     "subtitle": "Kostenlos. Auf Englisch und Deutsch. Ohne Konto.",
     "ctaLabel": "Abrechnung prüfen"
@@ -337,6 +338,7 @@
     "openLettersCta": "Briefe öffnen",
     "addContractCta": "Mietvertrag prüfen",
     "viewContractCta": "Vertragsprüfung ansehen",
+    "recordOutcomeCta": "Ergebnis melden",
     "deadlinesTitle": "Widerspruchsfrist",
     "daysLeft": "Noch {days} Tage",
     "deadlinePassed": "Widerspruchsfrist abgelaufen",
@@ -391,5 +393,73 @@
     "notFound": "Im Vertrag nicht gefunden — prüfen",
     "quotesTitle": "Auszüge aus Ihrem Mietvertrag",
     "error": "Mietvertrag konnte nicht ausgewertet werden. Bitte erneut versuchen."
+  },
+  "outcome": {
+    "title": "Wie hat Ihr Vermieter reagiert?",
+    "subtitle": "Ihre anonyme Rückmeldung hilft uns, RentKlar zu verbessern und die gesamte Ersparnis anzuzeigen.",
+    "question": "Wählen Sie den aktuellen Stand Ihres Falls",
+    "corrected": "Vermieter hat korrigiert",
+    "waiting": "Ich warte noch",
+    "refused": "Vermieter hat abgelehnt",
+    "howMuchLabel": "Wie viel haben Sie gespart? (€)",
+    "howMuchPlaceholder": "z. B. 214",
+    "submit": "Ergebnis speichern",
+    "saving": "Wird gespeichert…",
+    "thankYouTitle": "Vielen Dank für Ihre Rückmeldung",
+    "thankYouBody": "Wir haben den Status Ihres Falls aktualisiert.",
+    "totalSavedBanner": "Gesamte gemeldete Ersparnis aller RentKlar-Nutzenden: {amount} €",
+    "error": "Ergebnis konnte nicht gespeichert werden. Bitte erneut versuchen."
+  },
+  "admin": {
+    "title": "Admin-Übersicht",
+    "funnelUploads": "Uploads",
+    "funnelExtracted": "Ausgelesen",
+    "funnelConfirmed": "Bestätigt",
+    "funnelSaved": "Gespeichert",
+    "funnelLetters": "Briefe erstellt",
+    "funnelSent": "Briefe gesendet",
+    "funnelOutcomes": "Rückmeldungen",
+    "funnelTotalSaved": "Gesamtersparnis",
+    "feedbackTitle": "Regel-Feedback (+hilfreich / -nicht hilfreich)",
+    "noFeedback": "Noch kein Feedback vorhanden.",
+    "recentTitle": "Letzte Prüfungen (nur anonymisierte IDs)",
+    "savedYes": "Gespeichert",
+    "savedNo": "Gast"
+  },
+  "legal": {
+    "impressum": {
+      "title": "Impressum",
+      "providerTitle": "Angaben gemäß § 5 DDG",
+      "providerBody": "[Ihr vollständiger Name / Unternehmen]\n[Straße und Hausnummer]\n[PLZ und Ort, Deutschland]",
+      "contactBody": "Kontakt: [Ihre E-Mail-Adresse] · [Optionale Telefonnummer]",
+      "disclaimerBody": "RentKlar stellt automatisierte allgemeine Informationen und Mustertexte bereit und erbringt keine Rechtsberatung im Sinne des Rechtsdienstleistungsgesetzes (RDG)."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "overviewTitle": "Datensparsame Verarbeitung in der EU",
+      "overviewBody": "Alle Anwendungsdaten und hochgeladenen Dokumente werden in der Europäischen Union (Frankfurt am Main) gespeichert. Wir setzen keine Tracking-Cookies ein.",
+      "aiBody": "Hochgeladene Abrechnungen und Mietverträge werden ausschließlich zum Auslesen mit aktivierter Zero-Data-Retention-Einstellung über OpenRouter verarbeitet. Ein Training mit Ihren Dokumenten ist ausgeschlossen.",
+      "retentionTitle": "Löschfristen",
+      "ret1": "• Gast-Prüfungen & Dateien: automatische Löschung 24 Stunden nach Upload.",
+      "ret2": "• Dateien gespeicherter Fälle: Löschung nach 30 Tagen, sofern „Dokumente behalten“ nicht aktiviert ist.",
+      "ret3": "• Abgeschlossene Fälle: Löschung 3 Monate nach Fallabschluss.",
+      "ret4": "• Inaktive gespeicherte Fälle: Löschung 12 Monate nach letzter Aktivität (mit Vorwarnung 14 Tage zuvor).",
+      "ret5": "• Sofortige Löschung: Mit „Alles löschen“ im Fall-Dashboard entfernen Sie alle Dateien, Daten und Ihr Konto sofort. Datenbank-Backups rotieren innerhalb weniger Tage automatisch heraus.",
+      "processorsTitle": "Auftragsverarbeiter & Ihre Rechte",
+      "procSupabase": "• Supabase (Frankfurt, EU): Datenbank, privater Dateispeicher, Magic-Link-Login.",
+      "procVercel": "• Vercel: Web-Hosting.",
+      "procOpenRouter": "• OpenRouter (Zero-Data-Retention): Texterkennung und Strukturierung.",
+      "procResend": "• Resend: Versand von Login-Links und Frist-Erinnerungen.",
+      "procUpstash": "• Upstash Redis: IP-basiertes Rate-Limiting.",
+      "procTelemetry": "• PostHog (EU-Cloud, ohne Cookies) & Sentry: anonyme Nutzungs- und Fehlerdaten ohne Personenbezug.",
+      "rightsBody": "Nach der DSGVO haben Sie jederzeit das Recht auf Auskunft, Berichtigung, Datenübertragbarkeit und Löschung Ihrer Daten."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "notAdviceTitle": "Allgemeine Informationen — keine Rechtsberatung",
+      "notAdviceBody": "RentKlar bietet allgemeine Hinweise zu deutschen Betriebskostenregeln (BGB, BetrKV, HeizkostenV, CO2KostAufG) sowie Briefvorlagen. Es handelt sich nicht um Rechtsberatung.",
+      "scopeBody": "Bitte prüfen Sie alle ausgelesenen Beträge anhand Ihrer Originalabrechnung, bevor Sie einen Brief versenden. Bei rechtlichen Streitigkeiten wenden Sie sich bitte an einen Mieterverein oder eine Rechtsanwältin bzw. einen Rechtsanwalt.",
+      "fairUseBody": "Die kostenlose Nutzung ist auf 5 Prüfungen pro IP-Adresse und Tag sowie maximal 10 Seiten und 15 MB pro Prüfung begrenzt."
+    }
   }
 }

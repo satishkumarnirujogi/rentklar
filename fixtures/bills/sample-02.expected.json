@@ -1,0 +1,23 @@
+{
+  "periodStart": "2023-07-01",
+  "periodEnd": "2024-06-30",
+  "billDate": "2025-08-20",
+  "totalCostEur": 1840.50,
+  "advancesPaidEur": 2040.00,
+  "balanceEur": -199.50,
+  "heatingType": "oil",
+  "heating": {
+    "totalEur": 890.00,
+    "consumptionSharePct": 50,
+    "areaSharePct": 50,
+    "co2InfoPresent": false
+  },
+  "items": [
+    { "nameDe": "Heizung", "tenantShareEur": 640.00 },
+    { "nameDe": "Warmwasserbereitung", "tenantShareEur": 250.00 },
+    { "nameDe": "Wasser / Kanal", "tenantShareEur": 295.50 },
+    { "nameDe": "Abfallbeseitigung", "tenantShareEur": 210.00 },
+    { "nameDe": "Hausmeister", "tenantShareEur": 285.00 },
+    { "nameDe": "Instandhaltungsrücklage", "tenantShareEur": 160.00 }
+  ]
+}

@@ -9,7 +9,7 @@ import "@fontsource-variable/inter";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "ClearRent",
+  title: "RentKlar",
   description: "Check your German Nebenkosten utility bill in 2 minutes.",
 };
 
@@ -40,7 +40,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-screen flex-col bg-[#FAFAF7] font-sans text-[#1A1A1A]">
         <NextIntlClientProvider messages={messages}>
           <SiteHeader />
-          <main className="mx-auto w-full max-w-[720px] flex-1 px-4 py-8 sm:px-6 sm:py-12">
+          <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 sm:px-6 sm:py-12">
             {children}
           </main>
           <SiteFooter />

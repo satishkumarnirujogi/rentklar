@@ -1,0 +1,25 @@
+{
+  "periodStart": "2024-01-01",
+  "periodEnd": "2024-12-31",
+  "billDate": "2025-05-15",
+  "totalCostEur": 2414.00,
+  "advancesPaidEur": 2160.00,
+  "balanceEur": 254.00,
+  "heatingType": "gas",
+  "heating": {
+    "totalEur": 980.00,
+    "consumptionSharePct": 70,
+    "areaSharePct": 30,
+    "co2InfoPresent": true
+  },
+  "items": [
+    { "nameDe": "Heizkosten", "tenantShareEur": 720.00 },
+    { "nameDe": "Warmwasser", "tenantShareEur": 260.00 },
+    { "nameDe": "Kaltwasser / Abwasser", "tenantShareEur": 310.00 },
+    { "nameDe": "Müllabfuhr", "tenantShareEur": 240.00 },
+    { "nameDe": "Grundsteuer", "tenantShareEur": 195.00 },
+    { "nameDe": "Gebäudeversicherung", "tenantShareEur": 215.00 },
+    { "nameDe": "Allgemeinstrom", "tenantShareEur": 74.00 },
+    { "nameDe": "Hausverwaltung", "tenantShareEur": 400.00 }
+  ]
+}

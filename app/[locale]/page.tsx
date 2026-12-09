@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface HomePageProps {
@@ -15,7 +15,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const t = await getTranslations("home");
 
   return (
-    <section className="flex flex-col gap-6">
+    <section className="mx-auto flex max-w-[720px] flex-col gap-6">
       <div className="flex flex-col gap-4">
         <div>
           <Badge variant="fine">
@@ -36,9 +36,12 @@ export default async function HomePage({ params }: HomePageProps) {
         <CardContent className="flex flex-col gap-6">
           <p className="text-base text-[#6B6B6B]">{t("statusBody")}</p>
           <div className="flex justify-end">
-            <Button type="button" disabled>
+            <Link
+              href="/check/upload"
+              className="inline-flex h-11 items-center justify-center rounded-[8px] bg-[#1F4FD8] px-5 py-2.5 text-base font-medium text-white hover:bg-[#183FA8] fade-transition"
+            >
               {t("ctaLabel")}
-            </Button>
+            </Link>
           </div>
         </CardContent>
       </Card>

@@ -5,6 +5,7 @@ import {
   UnauthorizedCheckError,
 } from "@/lib/auth/check-cookie";
 import { CostCategorySchema } from "@/lib/categories";
+import { runAllRules } from "@/lib/rules";
 import { BillItemSchema, BillSchema } from "@/lib/schemas/bill";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -172,11 +173,18 @@ export async function POST(
   const bill = parsed.data;
   const admin = createAdminClient();
 
-  const { data: existingBill } = await admin
-    .from("bills")
-    .select("raw_json")
-    .eq("check_id", id)
-    .maybeSingle();
+  const [{ data: checkRow }, { data: existingBill }] = await Promise.all([
+    admin
+      .from("checks")
+      .select("flat_size_m2, monthly_advance_eur, received_on, move_in_on")
+      .eq("id", id)
+      .maybeSingle(),
+    admin.from("bills").select("raw_json").eq("check_id", id).maybeSingle(),
+  ]);
+
+  if (!checkRow) {
+    return NextResponse.json({ error: "not_found" }, { status: 404 });
+  }
 
   const { error: billUpdateError } = await admin.from("bills").upsert(
     {
@@ -225,13 +233,53 @@ export async function POST(
     return NextResponse.json({ error: "db_error" }, { status: 500 });
   }
 
+  const engineResult = runAllRules({
+    bill,
+    flatSizeM2: Number(checkRow.flat_size_m2),
+    monthlyAdvanceEur:
+      checkRow.monthly_advance_eur === null
+        ? null
+        : Number(checkRow.monthly_advance_eur),
+    receivedOn: String(checkRow.received_on),
+    moveInOn: checkRow.move_in_on ? String(checkRow.move_in_on) : null,
+  });
+
+  await admin.from("findings").delete().eq("check_id", id);
+
+  if (engineResult.findings.length > 0) {
+    const findingRows = engineResult.findings.map((f) => ({
+      check_id: id,
+      rule_id: f.ruleId,
+      status: f.status,
+      amount_at_risk_eur: f.amountAtRiskEur,
+      items_affected: f.itemsAffected,
+      summary_en: f.summaryKey,
+      explanation_en: f.explanationKey,
+      values: f.values,
+      legal_ref: f.legalRef,
+    }));
+
+    const { error: findingsError } = await admin
+      .from("findings")
+      .insert(findingRows);
+    if (findingsError) {
+      console.error(`Failed saving findings for check ${id}`);
+      return NextResponse.json({ error: "db_error" }, { status: 500 });
+    }
+  }
+
   await admin
     .from("checks")
     .update({
-      status: "confirmed",
+      status: "checked",
       last_activity_at: new Date().toISOString(),
     })
     .eq("id", id);
 
-  return NextResponse.json({ ok: true, checkId: id });
+  return NextResponse.json({
+    ok: true,
+    checkId: id,
+    findings: engineResult.findings,
+    savingsUpToEur: engineResult.savingsUpToEur,
+  });
 }

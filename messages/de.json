@@ -15,12 +15,60 @@
     "disclaimer": "Dies sind allgemeine Informationen, keine Rechtsberatung. Bei Streitigkeiten wenden Sie sich bitte an einen Mieterverein."
   },
   "home": {
-    "badge": "Phase 1 aktiv",
+    "badge": "Kostenlose Prüfung",
     "title": "Stimmt Ihre Nebenkostenabrechnung? Finden Sie es in 2 Minuten heraus.",
     "subtitle": "Kostenlos. Auf Englisch und Deutsch. Ohne Konto.",
-    "statusTitle": "Abrechnung hochladen und auslesen",
-    "statusBody": "Laden Sie Fotos oder ein PDF Ihrer Nebenkostenabrechnung hoch und prüfen Sie die ausgelesenen Beträge direkt neben dem Dokument.",
     "ctaLabel": "Abrechnung prüfen"
+  },
+  "landing": {
+    "exampleLabel": "Beispiel-Ergebnis",
+    "exampleSavings": "Mögliche Ersparnis bis zu 214 €",
+    "exampleVerdict": "2 Positionen sollten geprüft werden",
+    "exampleItem1Title": "Verwaltungskosten",
+    "exampleItem1Sub": "Administration costs",
+    "exampleItem1Status": "Wahrscheinlicher Fehler",
+    "exampleItem1Amount": "164,00 €",
+    "exampleItem2Title": "Heizkosten",
+    "exampleItem2Sub": "Heizkosten (geschätzt)",
+    "exampleItem2Status": "Prüfenswert",
+    "exampleItem2Amount": "50,00 €",
+    "exampleItem3Title": "Grundsteuer",
+    "exampleItem3Sub": "Property tax",
+    "exampleItem3Status": "In Ordnung",
+    "exampleItem3Amount": "180,00 €",
+    "howItWorksTitle": "So funktioniert's",
+    "step1Title": "Foto oder PDF hochladen",
+    "step1Body": "Laden Sie Ihre Nebenkostenabrechnung hoch und ergänzen Sie vier kurze Angaben.",
+    "step2Title": "Fehler sofort erkennen",
+    "step2Body": "Bestätigen Sie die ausgelesenen Zahlen und erhalten Sie eine klare Grafik-Auswertung.",
+    "step3Title": "Fertigen Brief erhalten",
+    "step3Body": "Laden Sie einen Widerspruch oder eine Bitte um Belegeinsicht zweisprachig herunter.",
+    "whatWeCheckTitle": "Was wir prüfen",
+    "tile1": "12-Monats-Abrechnungsfrist",
+    "tile2": "Maximaler Zeitraum 12 Monate",
+    "tile3": "Nicht umlagefähige Kosten",
+    "tile4": "Rechnerische Summen & Salden",
+    "tile5": "50–70 % Heizkosten-Verteilung",
+    "tile6": "Geschätzte Zählerstände",
+    "tile7": "Pflichtangaben zur CO2-Aufteilung",
+    "tile8": "Ungewöhnlich hohe m²-Beträge",
+    "whatWeDontTitle": "Was wir nicht prüfen",
+    "dont1": "Zugrunde liegende Rechnungen und Belege",
+    "dont2": "Tatsächliche Zählerstände vor Ort",
+    "dont3": "Ob lokale Marktpreise angemessen sind",
+    "privacyTitle": "Ihre Daten bleiben privat",
+    "privacyBody": "Gast-Uploads werden nach 24 Stunden gelöscht. Wir geben Ihre Abrechnung niemals weiter.",
+    "faqTitle": "Häufige Fragen",
+    "faq1Q": "Ist RentKlar kostenlos?",
+    "faq1A": "Ja. Version 1 ist komplett kostenlos – das Ergebnis und den PDF-Bericht erhalten Sie ohne Konto.",
+    "faq2Q": "Ist das Rechtsberatung?",
+    "faq2A": "Nein. RentKlar liefert allgemeine Informationen auf Basis des deutschen Mietrechts. Bei Streitigkeiten wenden Sie sich bitte an einen Mieterverein.",
+    "faq3Q": "Was passiert mit meiner hochgeladenen Abrechnung?",
+    "faq3A": "Dateien liegen in der EU (Frankfurt) und werden bei Gästen nach 24 Stunden automatisch gelöscht. KI-Anbieter dürfen nicht mit Ihren Daten trainieren.",
+    "faq4Q": "Hilft mir RentKlar bei englischen und deutschen Begriffen?",
+    "faq4A": "Ja. Jede Position wird sowohl mit dem gedruckten deutschen Namen als auch mit einer verständlichen Erklärung angezeigt.",
+    "faq5Q": "Lohnt sich die Prüfung auch bei einem Guthaben?",
+    "faq5A": "Ja. Auch bei einem Guthaben können unzulässige Positionen oder Rechenfehler bedeuten, dass Ihr Guthaben höher ausfallen müsste."
   },
   "stepper": {
     "ariaLabel": "Fortschritt",
@@ -83,9 +131,9 @@
     "pleaseCheck": "Bitte prüfen",
     "crossCheckBanner": "Einige Werte unterschieden sich zwischen zwei Auslesungen und sind gelb markiert. Tippen Sie auf ein Feld zum Vergleichen.",
     "reReadButton": "Stimmt nicht — neu auslesen",
-    "reReading": "Wird mit Backup-Modell neu ausgelesen…",
+    "reReading": "Wird mit Backup-Modell neu auslesen…",
     "submitButton": "Stimmt so, Ergebnis zeigen",
-    "submitting": "Bestätigte Daten werden gespeichert…",
+    "submitting": "8 Prüfungen laufen…",
     "backButton": "Neu hochladen",
     "loading": "Ausgelesene Abrechnung wird geladen…",
     "viewerTitle": "Ihre Abrechnung",
@@ -162,16 +210,92 @@
       "other": "Sonstiges"
     }
   },
-  "resultPlaceholder": {
-    "badge": "Daten bestätigt",
-    "title": "Ihre Abrechnungsdaten sind gespeichert",
-    "body": "Phase 1 ist abgeschlossen: Ihre Abrechnung wurde hochgeladen, ausgelesen und bestätigt. Die 8 rechtlichen Prüfungen, Grafiken und der PDF-Export folgen in Phase 2.",
-    "periodLabel": "Abrechnungszeitraum",
-    "totalLabel": "Gesamtkosten",
-    "advancesLabel": "Vorauszahlungen",
-    "balanceLabel": "Saldo",
-    "itemsCountLabel": "Bestätigte Kostenpositionen",
-    "editAgain": "Daten erneut bearbeiten",
-    "newCheck": "Weitere Abrechnung prüfen"
+  "rules": {
+    "R1": {
+      "summary": "Ihre Abrechnung kam für eine Nachforderung zu spät",
+      "explanation": "Der Abrechnungszeitraum endete am {periodEnd}. Die Frist endete am {deadline}, Sie haben die Abrechnung aber erst am {receivedOn} erhalten. Nach Fristablauf ist eine Nachforderung grundsätzlich ausgeschlossen. Ein Guthaben muss dennoch ausgezahlt werden."
+    },
+    "R2": {
+      "summary": "Der Abrechnungszeitraum ist länger als 12 Monate",
+      "explanation": "Die Abrechnung umfasst {periodStart} bis {periodEnd}. Ein Abrechnungszeitraum darf höchstens 12 Monate betragen."
+    },
+    "R3": {
+      "summary": "„{itemEn}“ wirkt wie eine nicht umlagefähige Position",
+      "explanation": "{itemDe} ({amount} €) gehört zur Kategorie {category}. Verwaltungs-, Reparatur-, Rücklagen- und Kontoführungskosten trägt der Vermieter selbst."
+    },
+    "R4": {
+      "summary": "Die Zahlen gehen rechnerisch nicht auf",
+      "explanation": "Wir haben eine Differenz von {diff} € zwischen {what} gefunden. Prüfen Sie ggf. noch einmal die bestätigten Zahlen."
+    },
+    "R5": {
+      "summary": "Die Heizkostenverteilung wirkt ungewöhnlich",
+      "explanation": "{pct} % der Heizkosten werden nach Verbrauch abgerechnet. Gesetzlich vorgeschrieben sind in der Regel 50 bis 70 % nach Verbrauch."
+    },
+    "R6": {
+      "summary": "Ihr Verbrauch für {itemEn} wurde geschätzt",
+      "explanation": "Wenn ein Verbrauch nicht abgelesen wurde, kommt ggf. ein Kürzungsrecht von 15 % in Betracht. Fragen Sie nach dem Grund der Schätzung."
+    },
+    "R7": {
+      "summary": "Die CO2-Kostenaufteilung fehlt",
+      "explanation": "Seit 2023 müssen Gas- und Öl-Abrechnungen zeigen, wie die CO2-Kosten zwischen Vermieter und Mieter aufgeteilt werden. Fehlt diese Angabe, dürfen Sie Ihren Heizkostenanteil um 3 % kürzen."
+    },
+    "R8": {
+      "summary": "{itemEn} liegt über den üblichen Werten",
+      "explanation": "Sie zahlen {perM2} € pro m² und Monat, üblich sind etwa {typicalRange}. Das ist für sich kein Fehler, lohnt aber eine Belegeinsicht."
+    },
+    "fine": {
+      "summary": "Sieht unauffällig aus",
+      "explanation": "Bei dieser Position haben wir keine Auffälligkeiten gefunden."
+    },
+    "whatMap": {
+      "itemsTotal": "Positionssumme und Gesamtkosten",
+      "balance": "Gesamtkosten minus Vorauszahlungen und Saldo",
+      "advances": "monatlichen Vorauszahlungen und Gesamtvorauszahlung"
+    }
+  },
+  "result": {
+    "title": "Ergebnis Ihrer Prüfung",
+    "ringUpTo": "Mögliche Überzahlung bis zu",
+    "ringClean": "Keine Überzahlung erkannt",
+    "ringTotalLabel": "von {total} € Gesamtkosten",
+    "verdictIssues": "{count, plural, one {# Position prüfenswert} other {# Positionen prüfenswert}}",
+    "verdictClean": "Alle 8 Prüfungen unauffällig",
+    "timelineTitle": "Widerspruchsfrist",
+    "periodEndLabel": "Zeitraum-Ende",
+    "receivedLabel": "Zugang",
+    "todayLabel": "Heute",
+    "deadlineLabel": "Fristende",
+    "daysLeft": "Noch {days} Tage für einen Widerspruch",
+    "deadlinePassed": "Widerspruchsfrist abgelaufen",
+    "costStackTitle": "Verteilung Ihrer {total} €",
+    "costStackHint": "Tippen Sie auf ein Segment, um zur Position zu springen.",
+    "billChecksTitle": "Allgemeine Prüfungen",
+    "itemsTitle": "Kostenpositionen",
+    "statusFine": "In Ordnung",
+    "statusCheck": "Prüfenswert",
+    "statusLikelyError": "Wahrscheinlicher Fehler",
+    "whyLink": "Warum?",
+    "hideWhyLink": "Details ausblenden",
+    "legalBasis": "Rechtsgrundlage: {ref}",
+    "helpfulPrompt": "Hilfreich?",
+    "helpfulYes": "Ja",
+    "helpfulNo": "Nein",
+    "helpfulSaved": "Danke für Ihr Feedback",
+    "gaugeTitle": "Kosten pro m² und Monat",
+    "gaugeYou": "Ihre Abrechnung: {value} €/m²",
+    "gaugeTypical": "Üblicher Bereich in Deutschland: {low}–{high} €/m² (Ø {avg} €/m²)",
+    "limitsTitle": "Was wir nicht prüfen konnten",
+    "limit1": "Zugrunde liegende Rechnungen und Belege",
+    "limit2": "Tatsächliche Zählerstände vor Ort",
+    "limit3": "Ob lokale Marktpreise angemessen sind",
+    "guestBanner": "Diese Prüfung wird in 24 Stunden gelöscht. Speichern Sie Ihren Fall oder laden Sie das PDF herunter.",
+    "saveCta": "Fall speichern & Brief erstellen",
+    "downloadPdf": "Ergebnis als PDF herunterladen",
+    "editConfirmed": "Daten bearbeiten",
+    "saveModalTitle": "Fall speichern & Briefe freischalten",
+    "saveModalBody": "Magic-Link-Speicherung, Frist-Erinnerungen und zweisprachige Briefe folgen in Phase 3. Laden Sie vorab gerne Ihren vollständigen PDF-Bericht herunter.",
+    "closeModal": "Schließen",
+    "notFound": "Diese Prüfung wurde nicht gefunden oder ist abgelaufen.",
+    "backToUpload": "Neue Prüfung starten"
   }
 }

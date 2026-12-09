@@ -1,128 +1,180 @@
-import { CheckCircle2 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ResultView } from "@/components/check/result-view";
+import type { StoredFinding } from "@/components/check/item-card";
 import { Stepper } from "@/components/check/stepper";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { hasCheckAccess } from "@/lib/auth/check-cookie";
+import type { CostCategory } from "@/lib/categories";
+import { runAllRules } from "@/lib/rules";
+import {
+  addMonthsIso,
+  countBillingMonths,
+  roundEur,
+  type RuleBillItem,
+} from "@/lib/rules/types";
+import type { HeatingType } from "@/lib/schemas/bill";
+import type { FindingStatus, RuleId } from "@/lib/schemas/finding";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-interface ResultPlaceholderPageProps {
+interface ResultPageProps {
   params: Promise<{ locale: string; id: string }>;
 }
 
-export default async function ResultPlaceholderPage({
-  params,
-}: ResultPlaceholderPageProps) {
+function diffDaysUtc(fromIso: string, toIso: string): number {
+  const from = Date.parse(`${fromIso}T00:00:00Z`);
+  const to = Date.parse(`${toIso}T00:00:00Z`);
+  return Math.round((to - from) / 86_400_000);
+}
+
+export default async function ResultPage({ params }: ResultPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("resultPlaceholder");
+  const t = await getTranslations("result");
   const allowed = await hasCheckAccess(id);
 
-  let summary: {
-    periodStart: string;
-    periodEnd: string;
-    totalCostEur: number;
-    advancesPaidEur: number;
-    balanceEur: number;
-    itemsCount: number;
-  } | null = null;
-
-  if (allowed) {
-    const admin = createAdminClient();
-    const [{ data: bill }, { count }] = await Promise.all([
-      admin
-        .from("bills")
-        .select("period_start, period_end, total_cost_eur, advances_eur, balance_eur")
-        .eq("check_id", id)
-        .maybeSingle(),
-      admin
-        .from("bill_items")
-        .select("id", { count: "exact", head: true })
-        .eq("check_id", id),
-    ]);
-
-    if (bill) {
-      summary = {
-        periodStart: String(bill.period_start),
-        periodEnd: String(bill.period_end),
-        totalCostEur: Number(bill.total_cost_eur),
-        advancesPaidEur: Number(bill.advances_eur),
-        balanceEur: Number(bill.balance_eur),
-        itemsCount: count ?? 0,
-      };
-    }
+  if (!allowed) {
+    return (
+      <section className="mx-auto max-w-[720px]">
+        <Stepper current="result" />
+        <Card>
+          <CardContent className="flex flex-col gap-4">
+            <p className="text-base text-[#C93B3B]">{t("notFound")}</p>
+            <Link href="/check/upload" className="text-base font-medium text-[#1F4FD8] hover:underline">
+              {t("backToUpload")}
+            </Link>
+          </CardContent>
+        </Card>
+      </section>
+    );
   }
 
+  const admin = createAdminClient();
+  const [{ data: check }, { data: billRow }, { data: itemRows }, { data: findingRows }] =
+    await Promise.all([
+      admin
+        .from("checks")
+        .select("user_id, flat_size_m2, monthly_advance_eur, received_on, move_in_on")
+        .eq("id", id)
+        .maybeSingle(),
+      admin.from("bills").select("*").eq("check_id", id).maybeSingle(),
+      admin
+        .from("bill_items")
+        .select("*")
+        .eq("check_id", id)
+        .order("item_index", { ascending: true }),
+      admin.from("findings").select("*").eq("check_id", id),
+    ]);
+
+  if (!check || !billRow) {
+    return (
+      <section className="mx-auto max-w-[720px]">
+        <Stepper current="result" />
+        <Card>
+          <CardContent className="flex flex-col gap-4">
+            <p className="text-base text-[#C93B3B]">{t("notFound")}</p>
+            <Link href="/check/upload" className="text-base font-medium text-[#1F4FD8] hover:underline">
+              {t("backToUpload")}
+            </Link>
+          </CardContent>
+        </Card>
+      </section>
+    );
+  }
+
+  const items: RuleBillItem[] = (itemRows ?? []).map((row) => ({
+    nameDe: String(row.name_de),
+    nameEn: String(row.name_en || row.name_de),
+    category: String(row.category || "other") as CostCategory,
+    buildingTotalEur:
+      row.building_total_eur === null ? null : Number(row.building_total_eur),
+    distributionKey: String(row.key || "unknown") as RuleBillItem["distributionKey"],
+    keyDetail: row.key_detail === null ? null : String(row.key_detail),
+    tenantShareEur: Number(row.tenant_share_eur),
+    estimated: Boolean(row.estimated),
+    confidence: Number(row.confidence ?? 1),
+    sourcePage: Number(row.source_page ?? 1),
+  }));
+
+  const periodStart = String(billRow.period_start);
+  const periodEnd = String(billRow.period_end);
+  const totalCostEur = Number(billRow.total_cost_eur);
+  const receivedOn = String(check.received_on);
+  const flatSizeM2 = Number(check.flat_size_m2);
+
+  const engine = runAllRules({
+    flatSizeM2,
+    monthlyAdvanceEur:
+      check.monthly_advance_eur === null ? null : Number(check.monthly_advance_eur),
+    receivedOn,
+    moveInOn: check.move_in_on ? String(check.move_in_on) : null,
+    bill: {
+      periodStart,
+      periodEnd,
+      billDate: billRow.bill_date ? String(billRow.bill_date) : null,
+      totalCostEur,
+      advancesPaidEur: Number(billRow.advances_eur),
+      balanceEur: Number(billRow.balance_eur),
+      heatingType: String(billRow.heating_type) as HeatingType,
+      heating: {
+        totalEur:
+          billRow.heating_total_eur === null ? null : Number(billRow.heating_total_eur),
+        consumptionSharePct:
+          billRow.heating_consumption_pct === null
+            ? null
+            : Number(billRow.heating_consumption_pct),
+        areaSharePct:
+          billRow.heating_area_pct === null ? null : Number(billRow.heating_area_pct),
+        co2InfoPresent: Boolean(billRow.co2_info_present),
+      },
+      items,
+      fieldConfidence: {},
+    },
+  });
+
+  const storedFindings: StoredFinding[] =
+    findingRows && findingRows.length > 0
+      ? findingRows.map((row) => ({
+          id: String(row.id),
+          ruleId: String(row.rule_id) as RuleId,
+          status: String(row.status) as FindingStatus,
+          amountAtRiskEur: Number(row.amount_at_risk_eur),
+          itemsAffected: Array.isArray(row.items_affected)
+            ? row.items_affected.map((n: unknown) => Number(n))
+            : [],
+          summaryKey: String(row.summary_en),
+          explanationKey: String(row.explanation_en),
+          values: (row.values ?? {}) as Record<string, string | number>,
+          legalRef: String(row.legal_ref),
+        }))
+      : engine.findings;
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const objectionDeadline = addMonthsIso(receivedOn, 12);
+  const daysLeft = diffDaysUtc(todayIso, objectionDeadline);
+  const months = Math.max(1, countBillingMonths(periodStart, periodEnd));
+  const perM2Month = flatSizeM2 > 0 ? roundEur(totalCostEur / (flatSizeM2 * months)) : 0;
+
   return (
-    <section className="mx-auto flex max-w-[720px] flex-col gap-6">
+    <section className="flex flex-col gap-4">
       <Stepper current="result" />
-
-      <Card>
-        <CardHeader>
-          <div className="pb-2">
-            <Badge variant="fine">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              <span>{t("badge")}</span>
-            </Badge>
-          </div>
-          <CardTitle>{t("title")}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6">
-          <p className="text-base text-[#6B6B6B]">{t("body")}</p>
-
-          {summary && (
-            <dl className="grid grid-cols-1 gap-3 rounded-[12px] border border-[#E5E5E0] bg-[#FAFAF7] p-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm text-[#6B6B6B]">{t("periodLabel")}</dt>
-                <dd className="text-base font-medium text-[#1A1A1A] tabular-nums">
-                  {summary.periodStart} – {summary.periodEnd}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[#6B6B6B]">{t("itemsCountLabel")}</dt>
-                <dd className="text-base font-medium text-[#1A1A1A] tabular-nums">
-                  {summary.itemsCount}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[#6B6B6B]">{t("totalLabel")}</dt>
-                <dd className="text-base font-medium text-[#1A1A1A] tabular-nums">
-                  {summary.totalCostEur.toFixed(2)} €
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[#6B6B6B]">{t("advancesLabel")}</dt>
-                <dd className="text-base font-medium text-[#1A1A1A] tabular-nums">
-                  {summary.advancesPaidEur.toFixed(2)} €
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[#6B6B6B]">{t("balanceLabel")}</dt>
-                <dd className="text-base font-medium text-[#1A1A1A] tabular-nums">
-                  {summary.balanceEur.toFixed(2)} €
-                </dd>
-              </div>
-            </dl>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              href={`/check/${id}/confirm`}
-              className="text-base font-medium text-[#6B6B6B] hover:text-[#1A1A1A]"
-            >
-              {t("editAgain")}
-            </Link>
-            <Link
-              href="/check/upload"
-              className="inline-flex h-11 items-center justify-center rounded-[8px] bg-[#1F4FD8] px-5 py-2.5 text-base font-medium text-white hover:bg-[#183FA8] fade-transition"
-            >
-              {t("newCheck")}
-            </Link>
-          </div>
-        </CardContent>
-      </Card>
+      <h1 className="text-[24px] font-semibold text-[#1A1A1A]">{t("title")}</h1>
+      <ResultView
+        checkId={id}
+        isGuest={check.user_id === null}
+        periodStart={periodStart}
+        periodEnd={periodEnd}
+        receivedOn={receivedOn}
+        todayIso={todayIso}
+        objectionDeadline={objectionDeadline}
+        daysLeft={daysLeft}
+        totalCostEur={totalCostEur}
+        savingsUpToEur={engine.savingsUpToEur}
+        perM2Month={perM2Month}
+        items={items}
+        findings={storedFindings}
+      />
     </section>
   );
 }

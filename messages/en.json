@@ -15,12 +15,60 @@
     "disclaimer": "This is general information, not legal advice. For disputes, contact a tenants' association (Mieterverein)."
   },
   "home": {
-    "badge": "Phase 1 active",
+    "badge": "Free utility bill check",
     "title": "Is your Nebenkosten bill correct? Find out in 2 minutes.",
     "subtitle": "Free. In English. No account needed.",
-    "statusTitle": "Upload and read your bill",
-    "statusBody": "Upload photos or a PDF of your utility bill (Nebenkostenabrechnung), verify the extracted numbers side by side, and prepare for the automated check.",
     "ctaLabel": "Check my bill"
+  },
+  "landing": {
+    "exampleLabel": "Example result",
+    "exampleSavings": "You may be overcharged up to 214 €",
+    "exampleVerdict": "2 items worth a closer look",
+    "exampleItem1Title": "Administration costs",
+    "exampleItem1Sub": "Verwaltungskosten",
+    "exampleItem1Status": "Likely error",
+    "exampleItem1Amount": "164.00 €",
+    "exampleItem2Title": "Heating",
+    "exampleItem2Sub": "Heizkosten (estimated)",
+    "exampleItem2Status": "Worth checking",
+    "exampleItem2Amount": "50.00 €",
+    "exampleItem3Title": "Property tax",
+    "exampleItem3Sub": "Grundsteuer",
+    "exampleItem3Status": "Fine",
+    "exampleItem3Amount": "180.00 €",
+    "howItWorksTitle": "How it works",
+    "step1Title": "Upload a photo or PDF",
+    "step1Body": "Snap your utility bill (Nebenkostenabrechnung) and add four quick facts.",
+    "step2Title": "See what's wrong",
+    "step2Body": "Confirm the read numbers and get a visual breakdown in plain English.",
+    "step3Title": "Get a ready letter",
+    "step3Body": "Download an objection letter (Widerspruch) or receipt request in German and English.",
+    "whatWeCheckTitle": "What we check",
+    "tile1": "12-month delivery deadline",
+    "tile2": "Maximum 12-month period",
+    "tile3": "Non-chargeable landlord costs",
+    "tile4": "All bill math totals",
+    "tile5": "50–70% heating usage split",
+    "tile6": "Estimated meter readings",
+    "tile7": "Mandatory CO2 cost split",
+    "tile8": "Unusually high m² costs",
+    "whatWeDontTitle": "What we don't check",
+    "dont1": "Underlying landlord invoices or receipts (Belege)",
+    "dont2": "Physical meter readings at your building",
+    "dont3": "Whether local market prices are reasonable",
+    "privacyTitle": "Your data stays private",
+    "privacyBody": "Guest uploads are deleted after 24 hours. We never share your bill.",
+    "faqTitle": "Frequently asked questions",
+    "faq1Q": "Is RentKlar free?",
+    "faq1A": "Yes. Version 1 is completely free, and you see your full visual result and PDF report without creating an account.",
+    "faq2Q": "Is this legal advice?",
+    "faq2A": "No. RentKlar gives general information based on German tenancy rules (BGB, BetrKV, HeizkostenV, CO2KostAufG). For formal disputes, contact a tenants' association (Mieterverein).",
+    "faq3Q": "What happens to my uploaded utility bill?",
+    "faq3A": "Files are stored in the EU (Frankfurt) and deleted automatically after 24 hours for guests. We never allow AI providers to train on your documents.",
+    "faq4Q": "What if my bill is in German and I don't understand the terms?",
+    "faq4A": "Every German cost item is translated into plain English alongside the original German name, so you can match it directly on your bill.",
+    "faq5Q": "Can I use RentKlar if I received a credit (Guthaben)?",
+    "faq5A": "Yes. Even if you get money back, errors in non-chargeable costs or math could mean your credit should be higher."
   },
   "stepper": {
     "ariaLabel": "Check progress",
@@ -85,7 +133,7 @@
     "reReadButton": "This looks wrong — re-read",
     "reReading": "Re-reading with fallback model…",
     "submitButton": "Looks right, show my result",
-    "submitting": "Saving confirmed data…",
+    "submitting": "Running 8 checks…",
     "backButton": "Upload again",
     "loading": "Loading your extracted bill…",
     "viewerTitle": "Your bill",
@@ -162,16 +210,92 @@
       "other": "Other"
     }
   },
-  "resultPlaceholder": {
-    "badge": "Data confirmed",
-    "title": "Your bill data is saved",
-    "body": "Phase 1 is complete: your bill was uploaded, read, and confirmed. The 8 legal checks, infographic report, and PDF download arrive in Phase 2.",
-    "periodLabel": "Billing period",
-    "totalLabel": "Total costs",
-    "advancesLabel": "Advance payments",
-    "balanceLabel": "Balance",
-    "itemsCountLabel": "Confirmed cost items",
-    "editAgain": "Edit confirmed data",
-    "newCheck": "Check another bill"
+  "rules": {
+    "R1": {
+      "summary": "Your bill arrived too late to ask you for a back payment",
+      "explanation": "The billing period ended on {periodEnd}. The landlord had until {deadline} to send the bill, and you received it on {receivedOn}. After that deadline a landlord generally can't demand a back payment, unless the delay wasn't their fault. A credit in your favour still has to be paid."
+    },
+    "R2": {
+      "summary": "The billing period is longer than 12 months",
+      "explanation": "The bill covers {periodStart} to {periodEnd}. A billing period may cover at most 12 months."
+    },
+    "R3": {
+      "summary": "\"{itemEn}\" looks like a cost tenants don't pay",
+      "explanation": "{itemDe} ({amount} €) appears to be {category}. Administration, repairs, savings reserves and bank fees are the landlord's own costs and can't be passed on as operating costs."
+    },
+    "R4": {
+      "summary": "The numbers don't add up",
+      "explanation": "We found a difference of {diff} € between {what}. This may be a reading error, so check the confirm screen first."
+    },
+    "R5": {
+      "summary": "The heating split looks unusual",
+      "explanation": "{pct}% of heating costs are split by usage. The law requires between 50 and 70% by usage, with some exceptions for certain buildings."
+    },
+    "R6": {
+      "summary": "Your {itemEn} usage was estimated",
+      "explanation": "When usage isn't measured, you may be able to cut your share of that cost by 15%. Ask the landlord why it was estimated."
+    },
+    "R7": {
+      "summary": "The CO2 cost split is missing",
+      "explanation": "Since 2023, bills for gas or oil heating must show how CO2 costs are split between landlord and tenant. If this is missing, you may cut your heating cost share by 3%."
+    },
+    "R8": {
+      "summary": "{itemEn} is higher than typical",
+      "explanation": "You pay {perM2} € per m² per month, while typical values are around {typicalRange}. This isn't an error by itself, but it's worth asking to see the receipts."
+    },
+    "fine": {
+      "summary": "Looks fine",
+      "explanation": "We found nothing unusual about this item."
+    },
+    "whatMap": {
+      "itemsTotal": "item shares and total",
+      "balance": "total minus advances and balance",
+      "advances": "monthly advances and total advances"
+    }
+  },
+  "result": {
+    "title": "Your bill check",
+    "ringUpTo": "You may be overcharged up to",
+    "ringClean": "Nothing overcharged flagged",
+    "ringTotalLabel": "of {total} € total bill",
+    "verdictIssues": "{count, plural, one {# item worth a closer look} other {# items worth a closer look}}",
+    "verdictClean": "All 8 checks look fine",
+    "timelineTitle": "Objection deadline (Widerspruchsfrist)",
+    "periodEndLabel": "Period end",
+    "receivedLabel": "Received",
+    "todayLabel": "Today",
+    "deadlineLabel": "Deadline",
+    "daysLeft": "{days} days left to object",
+    "deadlinePassed": "Objection window closed",
+    "costStackTitle": "Where your {total} € goes",
+    "costStackHint": "Tap a segment to jump to that cost item.",
+    "billChecksTitle": "Bill-level checks",
+    "itemsTitle": "Cost items",
+    "statusFine": "Fine",
+    "statusCheck": "Worth checking",
+    "statusLikelyError": "Likely error",
+    "whyLink": "Why?",
+    "hideWhyLink": "Hide details",
+    "legalBasis": "Legal basis: {ref}",
+    "helpfulPrompt": "Helpful?",
+    "helpfulYes": "Yes",
+    "helpfulNo": "No",
+    "helpfulSaved": "Thanks for your feedback",
+    "gaugeTitle": "Cost per m² per month",
+    "gaugeYou": "Your bill: {value} €/m²",
+    "gaugeTypical": "Typical German range: {low}–{high} €/m² (avg {avg} €/m²)",
+    "limitsTitle": "What we couldn't check",
+    "limit1": "Underlying landlord invoices or receipts (Belege)",
+    "limit2": "Physical meter readings at your building",
+    "limit3": "Whether local market prices are reasonable",
+    "guestBanner": "This check is deleted in 24 hours. Save your case or download the PDF to keep it.",
+    "saveCta": "Save my case and get the letter",
+    "downloadPdf": "Download result as PDF",
+    "editConfirmed": "Edit bill data",
+    "saveModalTitle": "Save your case & unlock letters",
+    "saveModalBody": "Magic-link case saving, deadline reminders, and German/English objection letters arrive in Phase 3. For now, download your full PDF report to keep this result.",
+    "closeModal": "Close",
+    "notFound": "We couldn't find this check or its link has expired.",
+    "backToUpload": "Start a new check"
   }
 }

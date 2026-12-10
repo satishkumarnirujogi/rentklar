@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-/** Header navigation showing My case + Sign out when logged in, or Sign in when logged out. */
+/** Header navigation showing Profile + Sign out when logged in, or Sign in when logged out. */
 export function MyCaseLink() {
   const t = useTranslations("header");
   const router = useRouter();
@@ -33,6 +34,12 @@ export function MyCaseLink() {
   }, []);
 
   async function handleSignOut() {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    } catch {
+      // Fall through to server signout.
+    }
     await fetch("/api/auth/logout", { method: "POST" });
     setSignedIn(false);
     router.push("/");
@@ -53,10 +60,11 @@ export function MyCaseLink() {
   return (
     <div className="flex items-center gap-3">
       <Link
-        href="/case"
-        className="text-sm font-medium text-[#1F4FD8] hover:underline"
+        href="/account"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1F4FD8] hover:underline"
       >
-        {t("myCase")}
+        <User className="h-4 w-4" aria-hidden="true" />
+        <span>{t("profile")}</span>
       </Link>
       <button
         type="button"

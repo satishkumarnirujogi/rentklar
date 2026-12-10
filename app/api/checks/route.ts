@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { PDFDocument } from "pdf-lib";
 import sharp from "sharp";
 import { z } from "zod";
+import { getAuthenticatedUser } from "@/lib/auth/case-owner";
 import { grantCheckCookie } from "@/lib/auth/check-cookie";
 import { checkUploadRateLimit } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -141,18 +142,27 @@ export async function POST(request: Request) {
     }
 
     const mergedPdfBytes = Buffer.from(await mergedPdf.save());
-    const deleteAfter = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const currentUser = await getAuthenticatedUser();
+    const docDeleteAfter = new Date(
+      nowMs + (currentUser ? 30 : 1) * 24 * 60 * 60 * 1000,
+    ).toISOString();
+    const dataDeleteAfter = currentUser ? null : docDeleteAfter;
 
     const admin = createAdminClient();
     const { data: checkRow, error: checkError } = await admin
       .from("checks")
       .insert({
+        user_id: currentUser?.id ?? null,
+        saved_at: currentUser ? nowIso : null,
+        last_activity_at: nowIso,
         status: "uploaded",
         flat_size_m2: parsedFacts.data.flatSizeM2,
         monthly_advance_eur: parsedFacts.data.monthlyAdvanceEur,
         received_on: parsedFacts.data.receivedOn,
         move_in_on: parsedFacts.data.moveInOn,
-        data_delete_after: deleteAfter,
+        data_delete_after: dataDeleteAfter,
       })
       .select("id")
       .single();
@@ -193,7 +203,7 @@ export async function POST(request: Request) {
       kind: "bill",
       storage_path: pdfPath,
       pages: totalPages,
-      delete_after: deleteAfter,
+      delete_after: docDeleteAfter,
     });
 
     if (docError) {

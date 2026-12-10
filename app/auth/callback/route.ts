@@ -20,11 +20,16 @@ interface PendingSaveCookie {
   locale?: string;
 }
 
+function isSafeRelativePath(path: string | null): path is string {
+  return Boolean(path && path.startsWith("/") && !path.startsWith("//"));
+}
+
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const otpType = url.searchParams.get("type") as EmailOtpType | null;
+  const nextParam = url.searchParams.get("next");
 
   let pending: PendingSaveCookie = {};
   const pendingRaw = request.cookies.get(PENDING_SAVE_COOKIE)?.value;
@@ -64,20 +69,26 @@ export async function GET(request: NextRequest) {
     },
   );
 
+  let authError = false;
   if (code) {
-    await supabase.auth.exchangeCodeForSession(code);
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) authError = true;
   } else if (tokenHash && otpType) {
-    await supabase.auth.verifyOtp({ token_hash: tokenHash, type: otpType });
+    const { error } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: otpType,
+    });
+    if (error) authError = true;
   }
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  let targetPath = `/${locale}/auth`;
+  let targetPath = `/${locale}/auth?error=confirmation_failed`;
 
-  if (user) {
-    let checkId = url.searchParams.get("checkId") ?? pending.checkId ?? null;
+  if (user && !authError) {
+    const explicitCheckId = url.searchParams.get("checkId") ?? pending.checkId ?? null;
     const keepDocuments =
       url.searchParams.get("keepDocuments") !== null
         ? url.searchParams.get("keepDocuments") === "1"
@@ -87,28 +98,35 @@ export async function GET(request: NextRequest) {
         ? url.searchParams.get("reminders") !== "0"
         : pending.remindersEnabled !== false;
 
-    if (!checkId || !UuidSchema.safeParse(checkId).success) {
-      const secret = process.env.APP_SECRET ?? "";
-      const guestIds = verifyCheckCookiePayload(
-        request.cookies.get(CHECK_COOKIE_NAME)?.value,
-        secret,
-      );
-      const latestGuest = guestIds[guestIds.length - 1];
-      if (latestGuest && UuidSchema.safeParse(latestGuest).success) {
-        checkId = latestGuest;
+    // Attach any guest checks from this browser to the signed-in account.
+    const secret = process.env.APP_SECRET ?? "";
+    const guestIds = verifyCheckCookiePayload(
+      request.cookies.get(CHECK_COOKIE_NAME)?.value,
+      secret,
+    );
+    for (const gid of guestIds) {
+      if (UuidSchema.safeParse(gid).success && gid !== explicitCheckId) {
+        await attachCheckToUser({
+          checkId: gid,
+          userId: user.id,
+          keepDocuments: false,
+          remindersEnabled: true,
+        });
       }
     }
 
-    if (checkId && UuidSchema.safeParse(checkId).success) {
+    if (isSafeRelativePath(nextParam)) {
+      targetPath = nextParam;
+    } else if (explicitCheckId && UuidSchema.safeParse(explicitCheckId).success) {
       const attached = await attachCheckToUser({
-        checkId,
+        checkId: explicitCheckId,
         userId: user.id,
         keepDocuments,
         remindersEnabled,
       });
-      targetPath = attached ? `/${locale}/case/${checkId}` : `/${locale}/case`;
+      targetPath = attached ? `/${locale}/case/${explicitCheckId}` : `/${locale}/account`;
     } else {
-      targetPath = `/${locale}/case`;
+      targetPath = `/${locale}/account`;
     }
   }
 

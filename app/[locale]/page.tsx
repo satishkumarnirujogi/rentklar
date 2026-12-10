@@ -50,12 +50,6 @@ export default async function HomePage({ params }: HomePageProps) {
             >
               {t("ctaLabel")}
             </Link>
-            <Link
-              href="/auth"
-              className="inline-flex h-12 items-center justify-center rounded-[8px] border border-[#E5E5E0] bg-white px-5 text-base font-medium text-[#1A1A1A] hover:bg-[#FAFAF7] fade-transition"
-            >
-              {t("signInCta")}
-            </Link>
           </div>
           <p className="text-sm text-[#6B6B6B]">{t("retentionNote")}</p>
         </div>

@@ -5,6 +5,7 @@ import { FileText, Settings, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AccountSettings } from "@/components/account/account-settings";
 import { BillAnalysisList } from "@/components/account/bill-analysis-list";
+import { PasswordCard } from "@/components/account/password-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { AccountCheckSummary } from "@/lib/account/types";
@@ -135,7 +136,12 @@ export function AccountTabs({
 
       {activeTab === "analyses" && <BillAnalysisList checks={checks} />}
 
-      {activeTab === "settings" && <AccountSettings checksCount={checks.length} />}
+      {activeTab === "settings" && (
+        <div className="flex flex-col gap-5">
+          <PasswordCard />
+          <AccountSettings checksCount={checks.length} />
+        </div>
+      )}
     </div>
   );
 }

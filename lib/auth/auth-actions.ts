@@ -65,6 +65,9 @@ export async function submitAuthAction(params: {
             : "signUpError",
         };
       }
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        return { kind: "error", code: "emailAlreadyExists" };
+      }
       return data.session ? { kind: "signed_in" } : { kind: "confirm_email" };
     }
 

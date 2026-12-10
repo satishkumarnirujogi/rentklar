@@ -3,14 +3,18 @@
 import { useEffect, useState } from "react";
 import { User } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 /** Header navigation showing Profile + Sign out when logged in, or Sign in when logged out. */
 export function MyCaseLink() {
   const t = useTranslations("header");
+  const pathname = usePathname();
   const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
+
+  const isAuthFlowPage =
+    pathname === "/auth/reset" || pathname === "/auth/confirm";
 
   useEffect(() => {
     let active = true;
@@ -46,7 +50,7 @@ export function MyCaseLink() {
     router.refresh();
   }
 
-  if (!signedIn) {
+  if (!signedIn || isAuthFlowPage) {
     return (
       <Link
         href="/auth"

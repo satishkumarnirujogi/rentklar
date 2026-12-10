@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, KeyRound, Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 const INPUT_CLASS =
@@ -14,7 +14,7 @@ const INPUT_CLASS =
 /** Handles Supabase recovery links (hash, code, or token_hash), updates password, and redirects to Sign In. */
 export function ResetPasswordForm() {
   const t = useTranslations("auth");
-  const router = useRouter();
+  const locale = useLocale();
 
   const [ready, setReady] = useState(false);
   const [linkInvalid, setLinkInvalid] = useState(false);
@@ -85,10 +85,13 @@ export function ResetPasswordForm() {
         setErrorMsg(t("resetUpdateError"));
         return;
       }
-      await supabase.auth.signOut();
-      await fetch("/api/auth/logout", { method: "POST" });
-      router.replace("/auth?reset=success");
-      router.refresh();
+      try {
+        await supabase.auth.signOut();
+        await fetch("/api/auth/logout", { method: "POST" });
+      } catch {
+        // Proceed to sign-in even if session cleanup throws.
+      }
+      window.location.assign(`/${locale === "de" ? "de" : "en"}/auth?reset=success`);
     } catch {
       setErrorMsg(t("resetUpdateError"));
     } finally {

@@ -12,13 +12,18 @@ import { submitAuthAction } from "@/lib/auth/auth-actions";
 interface AuthFormProps {
   initialMode?: "signin" | "signup";
   initialError?: string | null;
+  resetSuccess?: boolean;
 }
 
 const INPUT_CLASS =
   "h-11 rounded-[8px] border border-[#E5E5E0] bg-white px-3 text-base focus:border-[#1F4FD8] focus:outline-none";
 
 /** Email + password Sign In, Sign Up, and password reset form backed by Supabase Auth. */
-export function AuthForm({ initialMode = "signin", initialError = null }: AuthFormProps) {
+export function AuthForm({
+  initialMode = "signin",
+  initialError = null,
+  resetSuccess = false,
+}: AuthFormProps) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
@@ -110,6 +115,15 @@ export function AuthForm({ initialMode = "signin", initialError = null }: AuthFo
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            {resetSuccess && mode === "signin" && (
+              <div
+                role="status"
+                className="flex items-center gap-2 rounded-[8px] border border-[#1E8E5A]/30 bg-[#EAF6F0] px-3 py-2 text-sm font-medium text-[#1E8E5A]"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t("resetSuccessBanner")}</span>
+              </div>
+            )}
             <p className="text-sm text-[#6B6B6B]">
               {mode === "signin"
                 ? t("signInSubtitle")

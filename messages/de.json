@@ -59,6 +59,13 @@
     "emailAlreadyExists": "Für diese E-Mail existiert bereits ein Konto. Bitte melden Sie sich an oder nutzen Sie Passwort vergessen.",
     "signUpError": "Konto konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
     "resetError": "Link konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "resetPageTitle": "Neues Passwort festlegen",
+    "resetPageSubtitle": "Geben Sie unten Ihr neues Passwort ein. Danach können Sie sich damit anmelden.",
+    "newPasswordLabel": "Neues Passwort",
+    "resetPasswordButton": "Passwort zurücksetzen",
+    "resetUpdateError": "Passwort konnte nicht gespeichert werden. Bitte fordern Sie einen neuen Link an.",
+    "resetSuccessBanner": "Ihr Passwort wurde zurückgesetzt. Bitte melden Sie sich mit Ihrem neuen Passwort an.",
+    "verifyingLink": "Link wird geprüft...",
     "confirmationFailed": "Der Bestätigungslink konnte nicht geprüft werden. Bitte melden Sie sich an oder fordern Sie einen neuen Link an.",
     "genericError": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
   },

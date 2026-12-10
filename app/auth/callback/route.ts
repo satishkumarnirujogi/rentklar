@@ -79,6 +79,9 @@ export async function GET(request: NextRequest) {
       type: otpType,
     });
     if (error) authError = true;
+  } else {
+    // Implicit-flow links pass tokens in the URL hash (#access_token=...) which only the browser can read.
+    return NextResponse.redirect(new URL(`/${locale}/auth/confirm`, url.origin));
   }
 
   const {

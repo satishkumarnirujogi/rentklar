@@ -6,7 +6,7 @@ import { getAuthenticatedUser } from "@/lib/auth/case-owner";
 
 interface AuthPageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ mode?: string; error?: string }>;
+  searchParams: Promise<{ mode?: string; error?: string; reset?: string }>;
 }
 
 export default async function AuthPage({ params, searchParams }: AuthPageProps) {
@@ -25,7 +25,11 @@ export default async function AuthPage({ params, searchParams }: AuthPageProps) 
   return (
     <section className="mx-auto max-w-[480px] py-4">
       <AuthHashBridge />
-      <AuthForm initialMode={initialMode} initialError={query.error ?? null} />
+      <AuthForm
+        initialMode={initialMode}
+        initialError={query.error ?? null}
+        resetSuccess={query.reset === "success"}
+      />
     </section>
   );
 }

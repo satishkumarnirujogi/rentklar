@@ -59,6 +59,13 @@
     "emailAlreadyExists": "An account with this email already exists. Please sign in or use Forgot password to set a password.",
     "signUpError": "Could not create your account. Please check your details and try again.",
     "resetError": "Could not send a password reset link. Please try again.",
+    "resetPageTitle": "Set a new password",
+    "resetPageSubtitle": "Enter your new password below. After resetting, you can sign in with your new password.",
+    "newPasswordLabel": "New password",
+    "resetPasswordButton": "Reset password",
+    "resetUpdateError": "Could not update your password. Please request a new reset link and try again.",
+    "resetSuccessBanner": "Your password has been reset. Please sign in with your new password.",
+    "verifyingLink": "Verifying your link...",
     "confirmationFailed": "We could not verify that email link. Please sign in or request a new link.",
     "genericError": "Something went wrong. Please try again."
   },

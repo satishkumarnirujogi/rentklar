@@ -7,7 +7,9 @@ const handleI18nRouting = createMiddleware(routing);
 export function proxy(request: Parameters<typeof handleI18nRouting>[0]) {
   const { searchParams, pathname } = request.nextUrl;
   const hasAuthParam = searchParams.has("code") || searchParams.has("token_hash");
-  if (hasAuthParam && !pathname.startsWith("/auth/callback")) {
+  const isClientAuthPage =
+    pathname.endsWith("/auth/reset") || pathname.endsWith("/auth/confirm");
+  if (hasAuthParam && !pathname.startsWith("/auth/callback") && !isClientAuthPage) {
     const callbackUrl = new URL("/auth/callback", request.url);
     searchParams.forEach((value, key) => {
       callbackUrl.searchParams.set(key, value);

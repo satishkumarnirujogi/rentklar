@@ -72,7 +72,7 @@ export async function submitAuthAction(params: {
     }
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${callbackUrl}&next=/${locale}/account?tab=settings`,
+      redirectTo: `${origin}/${locale}/auth/reset`,
     });
     return error ? { kind: "error", code: "resetError" } : { kind: "reset_sent" };
   } catch {

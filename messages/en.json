@@ -59,6 +59,7 @@
     "emailAlreadyExists": "An account with this email already exists. Please sign in or use Forgot password to set a password.",
     "signUpError": "Could not create your account. Please check your details and try again.",
     "resetError": "Could not send a password reset link. Please try again.",
+    "rateLimitError": "Email rate limit reached. Please wait a few minutes and try again.",
     "resetPageTitle": "Set a new password",
     "resetPageSubtitle": "Enter your new password below. After resetting, you can sign in with your new password.",
     "newPasswordLabel": "New password",

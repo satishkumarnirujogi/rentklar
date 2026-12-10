@@ -15,6 +15,7 @@ export type AuthSubmitOutcome =
         | "emailAlreadyExists"
         | "signUpError"
         | "resetError"
+        | "rateLimitError"
         | "genericError";
     };
 
@@ -58,11 +59,15 @@ export async function submitAuthAction(params: {
         options: { emailRedirectTo: callbackUrl },
       });
       if (error) {
+        const msg = error.message.toLowerCase();
         return {
           kind: "error",
-          code: error.message.toLowerCase().includes("already")
-            ? "emailAlreadyExists"
-            : "signUpError",
+          code:
+            msg.includes("rate limit") || error.status === 429
+              ? "rateLimitError"
+              : msg.includes("already")
+                ? "emailAlreadyExists"
+                : "signUpError",
         };
       }
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
@@ -74,7 +79,17 @@ export async function submitAuthAction(params: {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${origin}/${locale}/auth/reset`,
     });
-    return error ? { kind: "error", code: "resetError" } : { kind: "reset_sent" };
+    if (error) {
+      const msg = error.message.toLowerCase();
+      return {
+        kind: "error",
+        code:
+          msg.includes("rate limit") || error.status === 429
+            ? "rateLimitError"
+            : "resetError",
+      };
+    }
+    return { kind: "reset_sent" };
   } catch {
     return { kind: "error", code: "genericError" };
   }

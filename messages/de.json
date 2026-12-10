@@ -59,6 +59,7 @@
     "emailAlreadyExists": "Für diese E-Mail existiert bereits ein Konto. Bitte melden Sie sich an oder nutzen Sie Passwort vergessen.",
     "signUpError": "Konto konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
     "resetError": "Link konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "rateLimitError": "Das E-Mail-Limit wurde erreicht. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
     "resetPageTitle": "Neues Passwort festlegen",
     "resetPageSubtitle": "Geben Sie unten Ihr neues Passwort ein. Danach können Sie sich damit anmelden.",
     "newPasswordLabel": "Neues Passwort",

@@ -46,9 +46,10 @@ export function ResetPasswordForm() {
           });
         }
 
-        const { data } = await supabase.auth.getSession();
+        // getUser asks the Auth server, so an expired local session shows "link invalid".
+        const { data } = await supabase.auth.getUser();
         if (!active) return;
-        if (data.session) {
+        if (data.user) {
           setReady(true);
         } else {
           setLinkInvalid(true);

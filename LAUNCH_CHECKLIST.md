@@ -6,11 +6,17 @@
   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
   - `OPENROUTER_API_KEY`, `OCR_ENGINE`, `MODEL_STRUCTURE`, `MODEL_CROSSCHECK`, `MODEL_FALLBACK`
   - `APP_SECRET` (same value as `.env.local` and Supabase Edge Function secrets)
+  - `APP_BASE_URL` = your final domain, e.g. `https://rentklar.app` (used to build login links in emails)
   - `ADMIN_EMAILS` = `nirujogisatishkumar@gmail.com`
   - `RESEND_API_KEY` *(add once Resend account + sending domain are ready)*
   - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` *(recommended for serverless rate limiting)*
   - `NEXT_PUBLIC_POSTHOG_KEY`, `SENTRY_DSN` *(optional monitoring)*
-- [ ] Add `http://localhost:3000/auth/callback` and `https://<your-vercel-domain>/auth/callback` under **Supabase → Authentication → URL Configuration → Redirect URLs**.
+- [ ] Add `http://localhost:3000/auth/callback**` and `https://<your-vercel-domain>/auth/callback**` under **Supabase → Authentication → URL Configuration → Redirect URLs** (the `**` lets the `?locale=…&next=…` parameters through). Password-reset links also go through `/auth/callback`.
+- [ ] **Supabase → Authentication → Email Templates**: switch every link to the `token_hash` form so links work when opened on a different device or browser than the one that asked for them. Replace `{{ .ConfirmationURL }}` with:
+  - Confirm signup: `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=signup`
+  - Magic link: `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email`
+  - Reset password: `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery`
+- [ ] **Supabase → Authentication → Sign In / Providers → Email**: minimum password length **8** (matches the app), and turn on **Secure password change**.
 - [ ] Confirm **OpenRouter**: monthly spending cap set to **20 €** and **zero-data-retention** privacy enabled.
 - [ ] Verify Resend sending domain (`RESEND_FROM_EMAIL`) and update `APP_BASE_URL` in Supabase Edge Function secrets to your final Vercel/custom domain.
 

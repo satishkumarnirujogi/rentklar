@@ -6,7 +6,9 @@ import {
   assertCheckAccess,
   UnauthorizedCheckError,
 } from "@/lib/auth/check-cookie";
+import { signEmailToken } from "@/lib/auth/email-token";
 import { attachCheckToUser } from "@/lib/auth/save-check";
+import { resolveAppOrigin } from "@/lib/auth/app-origin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -21,17 +23,6 @@ const SaveCaseSchema = z.object({
   keepDocuments: z.boolean().default(false),
   locale: z.enum(["en", "de"]).optional(),
 });
-
-function resolveOrigin(request: Request): string {
-  const originHeader = request.headers.get("origin");
-  if (originHeader) return originHeader;
-
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  const proto = request.headers.get("x-forwarded-proto") ?? "https";
-  if (host) return `${proto}://${host}`;
-
-  return new URL(request.url).origin;
-}
 
 export async function POST(
   request: Request,
@@ -85,9 +76,17 @@ export async function POST(
   }
 
   const resolvedLocale = locale ?? "en";
-  const origin = resolveOrigin(request);
-  const redirectUrl = new URL("/auth/callback", origin);
+  const secret = process.env.APP_SECRET;
+  if (!secret || secret.length < 16) {
+    return NextResponse.json({ error: "server_misconfigured" }, { status: 500 });
+  }
+  const redirectUrl = new URL("/auth/callback", resolveAppOrigin(request));
   redirectUrl.searchParams.set("checkId", id);
+  // Proves to the callback that this browser had access to the check when the link was requested.
+  redirectUrl.searchParams.set(
+    "grant",
+    signEmailToken({ caseId: id, action: "save_check", ttlSeconds: 60 * 60 * 24 }, secret),
+  );
   redirectUrl.searchParams.set("keepDocuments", keepDocuments ? "1" : "0");
   redirectUrl.searchParams.set("reminders", remindersEnabled ? "1" : "0");
   redirectUrl.searchParams.set("locale", resolvedLocale);

@@ -6,6 +6,8 @@ import {
   CHECK_COOKIE_NAME,
   verifyCheckCookiePayload,
 } from "@/lib/auth/check-cookie-core";
+import { verifyEmailToken } from "@/lib/auth/email-token";
+import { safeRelativePath } from "@/lib/auth/safe-redirect";
 import { attachCheckToUser } from "@/lib/auth/save-check";
 
 export const runtime = "nodejs";
@@ -18,10 +20,6 @@ interface PendingSaveCookie {
   keepDocuments?: boolean;
   remindersEnabled?: boolean;
   locale?: string;
-}
-
-function isSafeRelativePath(path: string | null): path is string {
-  return Boolean(path && path.startsWith("/") && !path.startsWith("//"));
 }
 
 export async function GET(request: NextRequest) {
@@ -91,7 +89,23 @@ export async function GET(request: NextRequest) {
   let targetPath = `/${locale}/auth?error=confirmation_failed`;
 
   if (user && !authError) {
-    const explicitCheckId = url.searchParams.get("checkId") ?? pending.checkId ?? null;
+    const secret = process.env.APP_SECRET ?? "";
+    const guestIds = verifyCheckCookiePayload(
+      request.cookies.get(CHECK_COOKIE_NAME)?.value,
+      secret,
+    );
+
+    // Only attach a check this browser provably had access to: a signed grant from the
+    // save-case email, or an ID held in this browser's signed guest cookie.
+    const grantedCheckId = verifyEmailToken(
+      url.searchParams.get("grant"),
+      "save_check",
+      secret,
+    );
+    const requestedCheckId = url.searchParams.get("checkId") ?? pending.checkId ?? null;
+    const explicitCheckId =
+      grantedCheckId ??
+      (requestedCheckId && guestIds.includes(requestedCheckId) ? requestedCheckId : null);
     const keepDocuments =
       url.searchParams.get("keepDocuments") !== null
         ? url.searchParams.get("keepDocuments") === "1"
@@ -101,33 +115,39 @@ export async function GET(request: NextRequest) {
         ? url.searchParams.get("reminders") !== "0"
         : pending.remindersEnabled !== false;
 
-    // Attach any guest checks from this browser to the signed-in account.
-    const secret = process.env.APP_SECRET ?? "";
-    const guestIds = verifyCheckCookiePayload(
-      request.cookies.get(CHECK_COOKIE_NAME)?.value,
-      secret,
-    );
-    for (const gid of guestIds) {
-      if (UuidSchema.safeParse(gid).success && gid !== explicitCheckId) {
-        await attachCheckToUser({
-          checkId: gid,
-          userId: user.id,
-          keepDocuments: false,
-          remindersEnabled: true,
-        });
+    // A brand-new account confirming in this browser adopts the guest checks made here.
+    // Other link types (magic link, recovery) don't, so on a shared computer an existing
+    // user can't pick up someone else's guest checks just by signing in.
+    if (otpType === "signup") {
+      for (const gid of guestIds) {
+        if (UuidSchema.safeParse(gid).success && gid !== explicitCheckId) {
+          await attachCheckToUser({
+            checkId: gid,
+            userId: user.id,
+            keepDocuments: false,
+            remindersEnabled: true,
+          });
+        }
       }
     }
 
-    if (isSafeRelativePath(nextParam)) {
-      targetPath = nextParam;
-    } else if (explicitCheckId && UuidSchema.safeParse(explicitCheckId).success) {
-      const attached = await attachCheckToUser({
+    const attached =
+      explicitCheckId !== null &&
+      UuidSchema.safeParse(explicitCheckId).success &&
+      (await attachCheckToUser({
         checkId: explicitCheckId,
         userId: user.id,
         keepDocuments,
         remindersEnabled,
-      });
-      targetPath = attached ? `/${locale}/case/${explicitCheckId}` : `/${locale}/account`;
+      }));
+
+    const safeNext = safeRelativePath(nextParam, url.origin);
+    if (otpType === "recovery") {
+      targetPath = `/${locale}/auth/reset`;
+    } else if (safeNext) {
+      targetPath = safeNext;
+    } else if (attached) {
+      targetPath = `/${locale}/case/${explicitCheckId}`;
     } else {
       targetPath = `/${locale}/account`;
     }

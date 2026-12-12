@@ -21,8 +21,9 @@ export function AuthModeTabs({
       <button
         type="button"
         onClick={() => onSelect("signin")}
+        aria-pressed={mode !== "signup"}
         className={`h-10 rounded-[6px] text-sm font-medium fade-transition cursor-pointer ${
-          mode === "signin"
+          mode !== "signup"
             ? "border border-[#E5E5E0] bg-white text-[#1A1A1A]"
             : "text-[#6B6B6B] hover:text-[#1A1A1A]"
         }`}
@@ -32,6 +33,7 @@ export function AuthModeTabs({
       <button
         type="button"
         onClick={() => onSelect("signup")}
+        aria-pressed={mode === "signup"}
         className={`h-10 rounded-[6px] text-sm font-medium fade-transition cursor-pointer ${
           mode === "signup"
             ? "border border-[#E5E5E0] bg-white text-[#1A1A1A]"

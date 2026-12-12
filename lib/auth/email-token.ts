@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
-export type EmailAction = "outcome" | "unsubscribe" | "keep_case";
+export type EmailAction = "outcome" | "unsubscribe" | "keep_case" | "save_check";
 
 interface EmailTokenPayload {
   caseId: string;

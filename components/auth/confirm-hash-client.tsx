@@ -28,10 +28,10 @@ export function ConfirmHashClient() {
           });
         }
 
-        const { data } = await supabase.auth.getSession();
+        const { data } = await supabase.auth.getUser();
         if (!active) return;
 
-        if (data.session) {
+        if (data.user) {
           if (hashType === "recovery") {
             router.replace("/auth/reset");
           } else {

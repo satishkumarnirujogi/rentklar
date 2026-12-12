@@ -53,6 +53,7 @@
     "resetSentTitle": "Check your inbox",
     "resetSentBody": "If an account exists for {email}, we sent a password reset link.",
     "passwordTooShort": "Password must be at least 8 characters.",
+    "weakPassword": "This password is too easy to guess. Use a longer one with letters, numbers and symbols.",
     "passwordMismatch": "Passwords do not match.",
     "invalidCredentials": "Incorrect email or password. Please try again.",
     "emailNotConfirmed": "Please confirm your email address first using the link in your inbox.",
